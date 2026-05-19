@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>轻酒馆 - 角色卡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #f5f5f5;
+  --bg-white: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --border: #e8e8e8;
+  --blue: #208eff;
+  --font: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --phone-width: 390px;
+  --phone-height: 844px;
+}
+
+body {
+  background: #e0e0e0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text-primary);
+  overflow: auto;
+  padding-top: 20px;
+}
+
+.scale-wrapper { transform-origin: top center; }
+
+.phone-frame {
+  width: var(--phone-width);
+  height: var(--phone-height);
+  background: var(--bg-white);
+  border-radius: 44px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ===== Status Bar ===== */
+.status-bar {
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 28px 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+/* ===== Top Bar ===== */
+.top-bar {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+
+.top-bar-back {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.top-bar-back:active { background: #f0f0f0; }
+
+.top-bar-back img { width: 22px; height: 22px; }
+
+.top-bar-title {
+  flex: 1;
+  text-align: left;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.top-bar-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.top-bar-btn:active { background: #f0f0f0; }
+
+.top-bar-btn img { width: 22px; height: 22px; }
+
+/* ===== Tag Filter ===== */
+.tag-filter {
+  display: flex;
+  gap: 8px;
+  padding: 8px 20px 12px;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.tag-filter::-webkit-scrollbar { height: 0; }
+
+.tag-pill {
+  flex-shrink: 0;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid var(--border);
+  background: var(--bg-white);
+  color: var(--text-secondary);
+}
+
+.tag-pill.active {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+.tag-pill:active { opacity: 0.7; }
+
+/* ===== Character Grid ===== */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 16px 16px;
+}
+
+.content::-webkit-scrollbar { width: 0; }
+
+.char-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.char-card {
+  background: var(--bg-white);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.char-card:active { transform: scale(0.97); }
+
+.char-card-avatar {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.char-card-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.char-card-info {
+  padding: 10px 12px 12px;
+}
+
+.char-card-name {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.char-card-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.char-tag {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: rgba(0,0,0,0.04);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.char-worldbook {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--blue);
+}
+
+.char-worldbook svg {
+  flex-shrink: 0;
+}
+
+/* ===== Character Detail Sheet ===== */
+.detail-sheet {
+  width: 100%;
+  max-height: 75%;
+  background: var(--bg-white);
+  border-radius: 16px 16px 0 0;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  display: flex;
+  flex-direction: column;
+}
+.bottom-sheet-overlay.show .detail-sheet {
+  transform: translateY(0);
+}
+
+.detail-header {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.detail-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.detail-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-info { flex: 1; }
+
+.detail-name {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.detail-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.detail-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--text-secondary);
+  align-self: flex-start;
+}
+.detail-close:active { background: #e0e0e0; }
+
+.detail-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+.detail-section-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-wb-list {
+  margin-bottom: 16px;
+}
+
+.detail-wb-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(32,142,255,0.04);
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.detail-wb-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(32,142,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.detail-wb-info { flex: 1; }
+
+.detail-wb-name {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.detail-wb-source {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.detail-empty {
+  text-align: center;
+  padding: 24px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  opacity: 0.3;
+}
+
+.empty-title {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.empty-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ===== Add Button ===== */
+.add-card {
+  background: var(--bg-white);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  min-height: 180px;
+  border: 2px dashed var(--border);
+  transition: all 0.2s;
+}
+
+.add-card:active { border-color: var(--blue); }
+
+.add-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(32,142,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  font-size: 24px;
+  color: var(--blue);
+}
+
+.add-text {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ===== Multi-Select Mode ===== */
+.select-mode .char-card {
+  position: relative;
+}
+
+.select-checkbox {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.8);
+  background: rgba(0,0,0,0.2);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.2s;
+}
+
+.select-mode .select-checkbox {
+  display: flex;
+}
+
+.select-checkbox.checked {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.select-checkbox svg {
+  width: 14px;
+  height: 14px;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.select-checkbox.checked svg {
+  opacity: 1;
+}
+
+.select-mode .char-card.selected {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ===== Batch Action Bar ===== */
+.batch-bar {
+  position: absolute;
+  bottom: 34px;
+  left: 0;
+  right: 0;
+  background: var(--bg-white);
+  border-top: 1px solid var(--border);
+  padding: 12px 16px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.batch-bar.show {
+  display: flex;
+  transform: translateY(0);
+}
+
+.batch-bar-info {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.batch-bar-info strong {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.batch-bar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.batch-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.batch-btn:active { opacity: 0.7; }
+
+.batch-btn.cancel {
+  background: #f0f0f0;
+  color: var(--text-primary);
+}
+
+.batch-btn.delete {
+  background: rgba(229,57,53,0.1);
+  color: #e53935;
+}
+
+/* ===== Edit Mode Toggle ===== */
+.edit-mode-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: rgba(32,142,255,0.08);
+  color: var(--blue);
+}
+
+.edit-mode-btn:active { opacity: 0.7; }
+
+.edit-mode-btn.active {
+  background: var(--blue);
+  color: white;
+}
+
+/* ===== Home Indicator ===== */
+.home-indicator {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.home-indicator-bar {
+  width: 134px;
+  height: 5px;
+  background: #1a1a1a;
+  border-radius: 3px;
+}
+</style>
+</head>
+<body>
+
+<div class="scale-wrapper" id="scaleWrapper">
+<div class="phone-frame">
+  <div class="app-shell">
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span>9:41</span>
+      <span style="display:flex;align-items:center;gap:6px;">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+          <rect x="0" y="5" width="3" height="7" rx="0.5" opacity="0.3"/>
+          <rect x="4.5" y="3" width="3" height="9" rx="0.5" opacity="0.5"/>
+          <rect x="9" y="1" width="3" height="11" rx="0.5" opacity="0.7"/>
+          <rect x="13.5" y="0" width="3" height="12" rx="0.5"/>
+        </svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor">
+          <path d="M8 2C5.5 2 3.2 3 1.5 4.7l1.4 1.4C4.3 4.7 6.1 4 8 4s3.7.7 5.1 2.1l1.4-1.4C12.8 3 10.5 2 8 2z" opacity="0.3"/>
+          <path d="M8 6C6.6 6 5.3 6.5 4.3 7.4l1.4 1.4C6.1 8.3 7 8 8 8s1.9.3 2.3.8l1.4-1.4C10.7 6.5 9.4 6 8 6z" opacity="0.6"/>
+          <circle cx="8" cy="11" r="1.5"/>
+        </svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="currentColor">
+          <rect x="0" y="0" width="22" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1"/>
+          <rect x="23" y="3.5" width="2" height="5" rx="1" opacity="0.4"/>
+          <rect x="1.5" y="1.5" width="17" height="9" rx="1.5" fill="#1a1a1a"/>
+        </svg>
+      </span>
+    </div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="top-bar-back" onclick="goBack()">
+        <img src="assets/返回.png" alt="返回">
+      </div>
+      <div class="top-bar-title">角色卡</div>
+      <div class="top-bar-actions">
+        <div class="edit-mode-btn" id="editModeBtn" onclick="toggleEditMode()">选择</div>
+        <div class="top-bar-btn" onclick="showImportSheet()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tag Filter -->
+    <div class="tag-filter">
+      <div class="tag-pill active" onclick="filterTag(this, 'all')">全部</div>
+      <div class="tag-pill" onclick="filterTag(this, '女性')">女性</div>
+      <div class="tag-pill" onclick="filterTag(this, '男性')">男性</div>
+      <div class="tag-pill" onclick="filterTag(this, '奇幻')">奇幻</div>
+      <div class="tag-pill" onclick="filterTag(this, '现代')">现代</div>
+    </div>
+
+    <!-- Content -->
+    <div class="content" id="charList"></div>
+
+    <!-- Home Indicator -->
+    <div class="home-indicator">
+      <div class="home-indicator-bar"></div>
+    </div>
+
+    <!-- Batch Action Bar -->
+    <div class="batch-bar" id="batchBar">
+      <div class="batch-bar-info">已选择 <strong id="selectedCount">0</strong> 个</div>
+      <div class="batch-bar-actions">
+        <div class="batch-btn cancel" onclick="toggleEditMode()">取消</div>
+        <div class="batch-btn delete" onclick="batchDelete()">删除</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Import Bottom Sheet -->
+  <div class="bottom-sheet-overlay" id="importOverlay" onclick="hideImportSheet()">
+    <div class="bottom-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-item" onclick="importCharacterFromFile()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        从文件导入
+      </div>
+      <div class="sheet-item" onclick="window.location.href='08-new-character.html'">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        新建角色卡
+      </div>
+    </div>
+  </div>
+
+  <!-- Character Detail Sheet -->
+  <div class="bottom-sheet-overlay" id="detailOverlay" onclick="hideCharDetail()">
+    <div class="detail-sheet" onclick="event.stopPropagation()">
+      <div class="detail-header" id="detailHeader"></div>
+      <div class="detail-body" id="detailBody"></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+function scalePhone() {
+  const wrapper = document.getElementById('scaleWrapper');
+  const phoneW = 390, phoneH = 844;
+  const pad = 40;
+  const scale = Math.min(1, (window.innerWidth - pad) / phoneW, (window.innerHeight - pad) / phoneH);
+  wrapper.style.transform = `scale(${scale})`;
+}
+scalePhone();
+window.addEventListener('resize', scalePhone);
+
+function goBack() {
+  window.location.href = '01-home.html';
+}
+
+// Character data
+const characters = [
+  { name: '爱丽丝', avatar: 'assets/头像1.png', tags: ['女性', '奇幻'], worldbookCount: 3, worldbooks: ['魔法学院', '精灵森林', '龙族背景'] },
+  { name: '小明', avatar: 'assets/头像2.png', tags: ['男性', '现代'], worldbookCount: 2, worldbooks: ['公司设定', '城市地图'] },
+  { name: '莉莉丝', avatar: 'assets/头像3.png', tags: ['女性', '奇幻'], worldbookCount: 2, worldbooks: ['魔法学院', '王国历史'] },
+  { name: '张伟', avatar: 'assets/头像4.png', tags: ['男性', '现代'], worldbookCount: 1, worldbooks: ['公司设定'] },
+  { name: '艾琳', avatar: 'assets/头像1.png', tags: ['女性'], worldbookCount: 1, worldbooks: ['家族谱系'] },
+  { name: '李雷', avatar: 'assets/头像2.png', tags: ['男性'], worldbookCount: 0, worldbooks: [] },
+];
+
+let currentTag = 'all';
+let isEditMode = false;
+let selectedChars = new Set();
+
+function renderCharacters() {
+  const container = document.getElementById('charList');
+  const filtered = currentTag === 'all' ? characters : characters.filter(c => c.tags.includes(currentTag));
+
+  let html = '<div class="char-grid">';
+  html += `<div class="add-card" onclick="showImportSheet()">
+    <div class="add-icon">+</div>
+    <div class="add-text">添加角色卡</div>
+  </div>`;
+
+  filtered.forEach((c, i) => {
+    const idx = characters.indexOf(c);
+    const wbHtml = c.worldbookCount > 0
+      ? `<div class="char-worldbook"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg> ${c.worldbookCount} 个世界书条目</div>`
+      : '';
+
+    const isSelected = selectedChars.has(idx);
+
+    html += `<div class="char-card ${isSelected ? 'selected' : ''}" onclick="${isEditMode ? `toggleCharSelect(${idx})` : `showCharDetail(${idx})`}">
+      <div class="select-checkbox ${isSelected ? 'checked' : ''}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="char-card-avatar">
+        <img src="${c.avatar}" alt="${c.name}">
+      </div>
+      <div class="char-card-info">
+        <div class="char-card-name">${c.name}</div>
+        <div class="char-card-tags">
+          ${c.tags.map(t => `<span class="char-tag">${t}</span>`).join('')}
+        </div>
+        ${wbHtml}
+      </div>
+    </div>`;
+  });
+
+  html += '</div>';
+  container.innerHTML = html;
+
+  // Update batch bar
+  updateBatchBar();
+}
+
+function filterTag(el, tag) {
+  document.querySelectorAll('.tag-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  currentTag = tag;
+  renderCharacters();
+}
+
+// ===== Multi-Select Mode =====
+function toggleEditMode() {
+  isEditMode = !isEditMode;
+  selectedChars.clear();
+
+  const charList = document.getElementById('charList');
+  const editBtn = document.getElementById('editModeBtn');
+
+  if (isEditMode) {
+    charList.classList.add('select-mode');
+    editBtn.textContent = '完成';
+    editBtn.classList.add('active');
+  } else {
+    charList.classList.remove('select-mode');
+    editBtn.textContent = '选择';
+    editBtn.classList.remove('active');
+  }
+
+  renderCharacters();
+}
+
+function toggleCharSelect(idx) {
+  if (!isEditMode) return;
+
+  if (selectedChars.has(idx)) {
+    selectedChars.delete(idx);
+  } else {
+    selectedChars.add(idx);
+  }
+
+  renderCharacters();
+}
+
+function updateBatchBar() {
+  const batchBar = document.getElementById('batchBar');
+  const countEl = document.getElementById('selectedCount');
+
+  if (isEditMode && selectedChars.size > 0) {
+    batchBar.classList.add('show');
+    countEl.textContent = selectedChars.size;
+  } else {
+    batchBar.classList.remove('show');
+  }
+}
+
+function batchDelete() {
+  if (selectedChars.size === 0) return;
+
+  if (confirm(`确定要删除选中的 ${selectedChars.size} 个角色卡吗？`)) {
+    // Remove selected characters (iterate in reverse to maintain indices)
+    const sortedIndices = [...selectedChars].sort((a, b) => b - a);
+    sortedIndices.forEach(idx => {
+      characters.splice(idx, 1);
+    });
+
+    selectedChars.clear();
+    isEditMode = false;
+
+    document.getElementById('charList').classList.remove('select-mode');
+    document.getElementById('editModeBtn').textContent = '选择';
+    document.getElementById('editModeBtn').classList.remove('active');
+
+    renderCharacters();
+  }
+}
+
+// Bottom sheet
+function showImportSheet() {
+  document.getElementById('importOverlay').classList.add('show');
+}
+
+function hideImportSheet() {
+  document.getElementById('importOverlay').classList.remove('show');
+}
+
+// Character detail
+const worldbookData = {
+  '魔法学院': { source: '奇幻世界设定', content: '埃特尼亚魔法学院是大陆最负盛名的魔法学府...' },
+  '精灵森林': { source: '奇幻世界设定', content: '翡翠森林是精灵族的故乡，参天古树高达百米...' },
+  '龙族背景': { source: '奇幻世界设定', content: '龙族是上古时代最强大的种族之一...' },
+  '王国历史': { source: '奇幻世界设定', content: '洛伦王国建立于第一纪元末期...' },
+  '公司设定': { source: '现代都市', content: '星辉科技有限公司，成立于2019年...' },
+  '城市地图': { source: '现代都市', content: '故事发生在星城，一座人口超过1000万...' },
+  '家族谱系': { source: '角色关系', content: '林家是星城的老牌家族，祖上三代经商...' },
+};
+
+function showCharDetail(idx) {
+  const c = characters[idx];
+
+  document.getElementById('detailHeader').innerHTML = `
+    <div class="detail-avatar"><img src="${c.avatar}" alt="${c.name}"></div>
+    <div class="detail-info">
+      <div class="detail-name">${c.name}</div>
+      <div class="detail-tags">${c.tags.map(t => `<span class="char-tag">${t}</span>`).join('')}</div>
+    </div>
+    <div class="detail-close" onclick="hideCharDetail()">×</div>`;
+
+  let bodyHtml = '';
+  if (c.worldbooks.length > 0) {
+    bodyHtml += `<div class="detail-section-title">关联世界书条目 (${c.worldbooks.length})</div>`;
+    bodyHtml += '<div class="detail-wb-list">';
+    c.worldbooks.forEach(name => {
+      const wb = worldbookData[name] || { source: '未知', content: '' };
+      bodyHtml += `
+        <div class="detail-wb-item">
+          <div class="detail-wb-icon">📖</div>
+          <div class="detail-wb-info">
+            <div class="detail-wb-name">${name}</div>
+            <div class="detail-wb-source">${wb.source}</div>
+          </div>
+        </div>`;
+    });
+    bodyHtml += '</div>';
+  } else {
+    bodyHtml += '<div class="detail-empty">暂未关联世界书条目</div>';
+  }
+
+  document.getElementById('detailBody').innerHTML = bodyHtml;
+  document.getElementById('detailOverlay').classList.add('show');
+}
+
+function hideCharDetail() {
+  document.getElementById('detailOverlay').classList.remove('show');
+}
+
+renderCharacters();
+
+// ===== Import Character from File =====
+function importCharacterFromFile() {
+  hideImportSheet();
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json';
+  input.onchange = function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      try {
+        const data = JSON.parse(ev.target.result);
+        const name = data.name || data.char_name || file.name.replace('.json', '');
+        const newChar = {
+          name: name,
+          avatar: 'assets/头像' + (Math.floor(Math.random() * 5) + 1) + '.png',
+          desc: data.description || data.char_persona || '',
+          tags: data.tags || [],
+          worldbooks: []
+        };
+        characters.push(newChar);
+        localStorage.setItem('characters', JSON.stringify(characters));
+        renderCharacters();
+        showToast('角色卡 "' + name + '" 导入成功');
+      } catch(err) {
+        alert('解析角色卡失败：' + err.message);
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+function showToast(msg) {
+  const toast = document.createElement('div');
+  toast.style.cssText = 'position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#333;color:white;padding:8px 16px;border-radius:8px;font-size:13px;z-index:9999;opacity:0;transition:opacity 0.2s';
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(function() { toast.style.opacity = '1'; }, 10);
+  setTimeout(function() {
+    toast.style.opacity = '0';
+    setTimeout(function() { toast.remove(); }, 200);
+  }, 1500);
+}
+</script>
+
+<style>
+/* Bottom Sheet */
+.bottom-sheet-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0);
+  z-index: 200;
+  display: none;
+  align-items: flex-end;
+  transition: background 0.3s ease;
+}
+.bottom-sheet-overlay.show {
+  display: flex;
+  background: rgba(0,0,0,0.45);
+}
+.bottom-sheet {
+  width: 100%;
+  background: var(--bg-white);
+  border-radius: 16px 16px 0 0;
+  padding: 8px 0 0;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.bottom-sheet-overlay.show .bottom-sheet {
+  transform: translateY(0);
+}
+.sheet-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.sheet-item:active { background: #f0f0f0; }
+.sheet-item svg { flex-shrink: 0; color: var(--text-secondary); }
+</style>
+
+</body>
+</html>

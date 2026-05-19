@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>轻酒馆 - 预设</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #f5f5f5;
+  --bg-white: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --border: #e8e8e8;
+  --blue: #208eff;
+  --green: #4caf50;
+  --orange: #e65100;
+  --red: #e53935;
+  --font: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --phone-width: 390px;
+  --phone-height: 844px;
+}
+
+body {
+  background: #e0e0e0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text-primary);
+  overflow: auto;
+  padding-top: 20px;
+}
+
+.scale-wrapper { transform-origin: top center; }
+
+.phone-frame {
+  width: var(--phone-width);
+  height: var(--phone-height);
+  background: var(--bg-white);
+  border-radius: 44px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.status-bar {
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 28px 8px;
+  font-size: 15px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.top-bar {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+
+.top-bar-back {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.top-bar-back:active { background: #f0f0f0; }
+.top-bar-back img { width: 22px; height: 22px; }
+
+.top-bar-title {
+  flex: 1; text-align: left; font-size: 17px; font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 4px;
+}
+.top-bar-title:active { opacity: 0.7; }
+.top-bar-title .modified-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--red); flex-shrink: 0;
+}
+
+.top-bar-actions { display: flex; align-items: center; gap: 4px; }
+
+.top-bar-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.top-bar-btn:active { background: #f0f0f0; }
+
+/* ===== Tabs ===== */
+.tab-bar {
+  display: flex;
+  padding: 0 16px;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.tab-item {
+  flex: 1;
+  padding: 12px 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.tab-item.active {
+  color: var(--blue);
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: var(--blue);
+  border-radius: 1px;
+}
+
+/* ===== Content ===== */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+.content::-webkit-scrollbar { width: 0; }
+
+/* ===== Section ===== */
+.section-label {
+  padding: 12px 20px 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ===== Param Card ===== */
+.param-card {
+  margin: 0 16px 8px;
+  background: var(--bg-white);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  padding: 14px 16px;
+}
+
+.param-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.param-row:last-child { margin-bottom: 0; }
+
+.param-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.param-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--blue);
+  min-width: 50px;
+  text-align: right;
+}
+
+.param-slider {
+  width: 100%;
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: #e0e0e0;
+  outline: none;
+  margin-top: 8px;
+}
+
+.param-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--blue);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(32,142,255,0.3);
+}
+
+/* ===== Prompt Card ===== */
+.prompt-card {
+  margin: 0 16px 8px;
+  background: var(--bg-white);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.prompt-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.prompt-header:active { background: #f8f8f8; }
+
+.prompt-toggle {
+  width: 36px;
+  height: 22px;
+  border-radius: 11px;
+  background: #e0e0e0;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+  flex-shrink: 0;
+}
+
+.prompt-toggle.on { background: var(--green); }
+
+.prompt-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.prompt-toggle.on::after { transform: translateX(14px); }
+
+.prompt-info { flex: 1; min-width: 0; }
+
+.prompt-name {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prompt-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.prompt-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.prompt-badge.marker {
+  background: rgba(0,0,0,0.05);
+  color: var(--text-muted);
+}
+
+.prompt-badge.system {
+  background: rgba(230,81,0,0.1);
+  color: var(--orange);
+}
+
+.prompt-badge.user {
+  background: rgba(32,142,255,0.08);
+  color: var(--blue);
+}
+
+.prompt-badge.assistant {
+  background: rgba(76,175,80,0.1);
+  color: var(--green);
+}
+
+.prompt-arrow {
+  color: var(--text-muted);
+  font-size: 12px;
+  transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+  flex-shrink: 0;
+}
+
+.prompt-card.expanded .prompt-arrow {
+  transform: rotate(180deg);
+}
+
+/* ===== Prompt Content ===== */
+.prompt-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.prompt-card.expanded .prompt-content {
+  max-height: 500px;
+}
+
+.prompt-body {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--border);
+}
+
+.prompt-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  padding: 12px 0;
+  white-space: pre-wrap;
+  font-family: monospace;
+  background: #f8f8f8;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.prompt-text::-webkit-scrollbar { width: 4px; }
+.prompt-text::-webkit-scrollbar-thumb { background: #ddd; border-radius: 2px; }
+
+.prompt-edit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: rgba(32,142,255,0.06);
+  color: var(--blue);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.prompt-edit-btn:active { background: rgba(32,142,255,0.12); }
+
+/* ===== Import/Export ===== */
+.action-bar {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.action-btn:active { opacity: 0.7; }
+
+.action-btn.primary {
+  background: rgba(32,142,255,0.06);
+  color: var(--blue);
+}
+
+.action-btn.secondary {
+  background: #f0f0f0;
+  color: var(--text-primary);
+}
+
+/* ===== Home Indicator ===== */
+.home-indicator {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.home-indicator-bar {
+  width: 134px;
+  height: 5px;
+  background: #1a1a1a;
+  border-radius: 3px;
+}
+
+/* ===== Preset List Sheet ===== */
+.preset-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; cursor: pointer; transition: background 0.15s;
+  border-bottom: 1px solid #f5f5f5;
+}
+.preset-item:active { background: #f8f8f8; }
+.preset-item.current { background: rgba(32,142,255,0.05); }
+.preset-item-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: #f0f0f0; display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.preset-item.current .preset-item-icon { background: rgba(32,142,255,0.1); }
+.preset-item-info { flex: 1; min-width: 0; }
+.preset-item-name { font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.preset-item-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.preset-item-check { color: var(--blue); font-size: 18px; flex-shrink: 0; }
+.preset-item-del {
+  width: 32px; height: 32px; border-radius: 8px; display: flex;
+  align-items: center; justify-content: center; flex-shrink: 0;
+  color: var(--text-muted); font-size: 18px; cursor: pointer;
+}
+.preset-item-del:active { background: #f0f0f0; color: var(--red); }
+.preset-tag {
+  display: inline-block; font-size: 10px; padding: 1px 6px;
+  border-radius: 4px; background: #f0f0f0; color: var(--text-muted); margin-left: 6px;
+}
+
+/* ===== More Menu ===== */
+.more-menu {
+  position: absolute; top: 100px; right: 16px; z-index: 300;
+  background: var(--bg-white); border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15); min-width: 160px;
+  display: none; overflow: hidden;
+}
+.more-menu.show { display: block; }
+.more-menu-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 16px; font-size: 14px; cursor: pointer; transition: background 0.15s;
+}
+.more-menu-item:active { background: #f8f8f8; }
+.more-menu-item.danger { color: var(--red); }
+.more-menu-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+.more-menu-divider { height: 1px; background: #f0f0f0; margin: 0; }
+
+/* ===== Save As Input ===== */
+.save-as-input {
+  width: 100%; height: 44px; border: 1px solid var(--border); border-radius: 10px;
+  padding: 0 14px; font-size: 15px; font-family: var(--font);
+  color: var(--text-primary); outline: none; margin-bottom: 16px;
+}
+.save-as-input:focus { border-color: var(--blue); }
+
+/* ===== Confirm Dialog ===== */
+.confirm-overlay {
+  position: absolute; inset: 0; z-index: 400; display: none;
+  align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.45);
+}
+.confirm-overlay.show { display: flex; }
+.confirm-box {
+  background: var(--bg-white); border-radius: 16px; padding: 24px;
+  width: 280px; text-align: center;
+}
+.confirm-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.confirm-msg { font-size: 14px; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.5; }
+.confirm-actions { display: flex; gap: 10px; }
+.confirm-btn {
+  flex: 1; padding: 11px; border: none; border-radius: 10px;
+  font-size: 14px; font-weight: 500; font-family: var(--font); cursor: pointer;
+}
+.confirm-btn:active { opacity: 0.7; }
+.confirm-btn.cancel { background: #f0f0f0; color: var(--text-primary); }
+.confirm-btn.danger { background: var(--red); color: white; }
+.confirm-btn.primary { background: var(--blue); color: white; }
+
+/* ===== Bottom Sheet ===== */
+.bottom-sheet-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0);
+  z-index: 200;
+  display: none;
+  align-items: flex-end;
+  transition: background 0.3s ease;
+}
+.bottom-sheet-overlay.show {
+  display: flex;
+  background: rgba(0,0,0,0.45);
+}
+
+.bottom-sheet {
+  width: 100%;
+  max-height: 80%;
+  background: var(--bg-white);
+  border-radius: 16px 16px 0 0;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  display: flex;
+  flex-direction: column;
+}
+.bottom-sheet-overlay.show .bottom-sheet {
+  transform: translateY(0);
+}
+
+.sheet-header {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.sheet-title { font-size: 17px; font-weight: 600; }
+
+.sheet-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+.sheet-close:active { background: #e0e0e0; }
+
+.sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+.sheet-body textarea {
+  width: 100%;
+  min-height: 200px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 13px;
+  font-family: monospace;
+  color: var(--text-primary);
+  resize: vertical;
+  outline: none;
+  line-height: 1.5;
+}
+
+.sheet-body textarea:focus { border-color: var(--blue); }
+
+.sheet-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.sheet-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.sheet-btn:active { opacity: 0.7; }
+
+.sheet-btn.primary {
+  background: var(--blue);
+  color: white;
+}
+
+.sheet-btn.secondary {
+  background: #f0f0f0;
+  color: var(--text-primary);
+}
+</style>
+</head>
+<body>
+
+<div class="scale-wrapper" id="scaleWrapper">
+<div class="phone-frame">
+  <div class="app-shell">
+
+    <div class="status-bar">
+      <span>9:41</span>
+      <span style="display:flex;align-items:center;gap:6px;">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="5" width="3" height="7" rx="0.5" opacity="0.3"/><rect x="4.5" y="3" width="3" height="9" rx="0.5" opacity="0.5"/><rect x="9" y="1" width="3" height="11" rx="0.5" opacity="0.7"/><rect x="13.5" y="0" width="3" height="12" rx="0.5"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2C5.5 2 3.2 3 1.5 4.7l1.4 1.4C4.3 4.7 6.1 4 8 4s3.7.7 5.1 2.1l1.4-1.4C12.8 3 10.5 2 8 2z" opacity="0.3"/><path d="M8 6C6.6 6 5.3 6.5 4.3 7.4l1.4 1.4C6.1 8.3 7 8 8 8s1.9.3 2.3.8l1.4-1.4C10.7 6.5 9.4 6 8 6z" opacity="0.6"/><circle cx="8" cy="11" r="1.5"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="currentColor"><rect x="0" y="0" width="22" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><rect x="23" y="3.5" width="2" height="5" rx="1" opacity="0.4"/><rect x="1.5" y="1.5" width="17" height="9" rx="1.5" fill="#1a1a1a"/></svg>
+      </span>
+    </div>
+
+    <div class="top-bar">
+      <div class="top-bar-back" onclick="goBack()">
+        <img src="assets/返回.png" alt="返回">
+      </div>
+      <div class="top-bar-title" onclick="showPresetList()">
+        <span id="presetTitleText">预设 - 默认预设</span>
+        <span class="modified-dot" id="modifiedDot" style="display:none"></span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="opacity:0.4"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="top-bar-actions">
+        <div class="top-bar-btn" onclick="showImportSheet()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <div class="top-bar-btn" onclick="toggleMoreMenu(event)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tab-bar">
+      <div class="tab-item active" onclick="switchTab(this, 'params')">模型参数</div>
+      <div class="tab-item" onclick="switchTab(this, 'prompts')">Prompts</div>
+    </div>
+
+    <!-- Content -->
+    <div class="content" id="contentArea"></div>
+
+    <div class="home-indicator">
+      <div class="home-indicator-bar"></div>
+    </div>
+
+  </div>
+
+  <!-- Edit Prompt Sheet -->
+  <div class="bottom-sheet-overlay" id="editOverlay" onclick="hideEditSheet()">
+    <div class="bottom-sheet" onclick="event.stopPropagation()" style="max-height:85%">
+      <div class="sheet-header">
+        <div class="sheet-title" id="editTitle">编辑 Prompt</div>
+        <div class="sheet-close" onclick="hideEditSheet()">×</div>
+      </div>
+      <div class="sheet-body">
+        <textarea id="editContent"></textarea>
+        <div class="sheet-actions">
+          <div class="sheet-btn secondary" onclick="hideEditSheet()">取消</div>
+          <div class="sheet-btn primary" onclick="savePrompt()">保存</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Sheet -->
+  <div class="bottom-sheet-overlay" id="importOverlay" onclick="hideImportSheet()">
+    <div class="bottom-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-header">
+        <div class="sheet-title">导入预设</div>
+        <div class="sheet-close" onclick="hideImportSheet()">×</div>
+      </div>
+      <div class="sheet-body">
+        <div id="importDropZone" style="border:2px dashed var(--border);border-radius:14px;padding:32px 24px;text-align:center;margin-bottom:16px;cursor:pointer;transition:border-color 0.2s"
+          onclick="document.getElementById('presetFileInput').click()"
+          ondragover="event.preventDefault();this.style.borderColor='var(--blue)'"
+          ondragleave="this.style.borderColor='var(--border)'"
+          ondrop="event.preventDefault();this.style.borderColor='var(--border)';handlePresetFile(event.dataTransfer.files[0])">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--blue);margin-bottom:12px">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <div style="font-size:15px;font-weight:500;margin-bottom:4px">选择预设文件</div>
+          <div style="font-size:13px;color:var(--text-muted)">支持 SillyTavern 预设 JSON 格式</div>
+          <div id="importFileName" style="font-size:13px;color:var(--blue);margin-top:8px;display:none"></div>
+        </div>
+        <input type="file" id="presetFileInput" accept=".json" style="display:none" onchange="handlePresetFile(this.files[0])">
+        <div style="margin-bottom:16px">
+          <label style="display:block;font-size:14px;font-weight:500;color:var(--text-secondary);margin-bottom:6px">预设名称</label>
+          <input type="text" id="importPresetName" class="form-input" placeholder="输入预设名称" style="width:100%">
+        </div>
+        <div class="sheet-actions">
+          <div class="sheet-btn secondary" onclick="hideImportSheet()">取消</div>
+          <div class="sheet-btn primary" id="importConfirmBtn" onclick="confirmImportPreset()">导入</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preset List Sheet -->
+  <div class="bottom-sheet-overlay" id="presetListOverlay" onclick="hidePresetList()">
+    <div class="bottom-sheet" onclick="event.stopPropagation()" style="max-height:75%">
+      <div class="sheet-header">
+        <div class="sheet-title">切换预设</div>
+        <div class="sheet-close" onclick="hidePresetList()">×</div>
+      </div>
+      <div class="sheet-body" style="padding:0">
+        <div id="presetListItems"></div>
+        <div style="padding:12px 16px;display:flex;gap:10px;border-top:1px solid #f0f0f0">
+          <div class="sheet-btn secondary" style="flex:1" onclick="createEmptyPreset()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;vertical-align:-2px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            新建
+          </div>
+          <div class="sheet-btn secondary" style="flex:1" onclick="hidePresetList();showImportSheet()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;vertical-align:-2px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            导入
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- More Menu -->
+  <div class="more-menu" id="moreMenu">
+    <div class="more-menu-item" onclick="savePreset();hideMoreMenu()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      保存
+    </div>
+    <div class="more-menu-item" onclick="showSaveAsSheet();hideMoreMenu()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+      另存为
+    </div>
+    <div class="more-menu-item" onclick="exportPreset();hideMoreMenu()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      导出 JSON
+    </div>
+    <div class="more-menu-divider"></div>
+    <div class="more-menu-item danger" id="deleteMenuBtn" onclick="confirmDeletePreset();hideMoreMenu()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      删除预设
+    </div>
+  </div>
+
+  <!-- Save As Sheet -->
+  <div class="bottom-sheet-overlay" id="saveAsOverlay" onclick="hideSaveAsSheet()">
+    <div class="bottom-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-header">
+        <div class="sheet-title">另存为新预设</div>
+        <div class="sheet-close" onclick="hideSaveAsSheet()">×</div>
+      </div>
+      <div class="sheet-body">
+        <input class="save-as-input" id="saveAsName" placeholder="输入预设名称">
+        <div class="sheet-actions">
+          <div class="sheet-btn secondary" onclick="hideSaveAsSheet()">取消</div>
+          <div class="sheet-btn primary" onclick="saveAsPreset()">保存</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Dialog -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+      <div class="confirm-title" id="confirmTitle">确认删除</div>
+      <div class="confirm-msg" id="confirmMsg">确定要删除这个预设吗？此操作不可撤销。</div>
+      <div class="confirm-actions">
+        <div class="confirm-btn cancel" onclick="hideConfirm()">取消</div>
+        <div class="confirm-btn danger" id="confirmAction" onclick="deletePresetConfirmed()">删除</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+function scalePhone() {
+  const wrapper = document.getElementById('scaleWrapper');
+  const phoneW = 390, phoneH = 844;
+  const pad = 40;
+  const scale = Math.min(1, (window.innerWidth - pad) / phoneW, (window.innerHeight - pad) / phoneH);
+  wrapper.style.transform = `scale(${scale})`;
+}
+scalePhone();
+window.addEventListener('resize', scalePhone);
+
+function goBack() { window.location.href = '01-home.html'; }
+
+// ===== Default Preset Data =====
+function getDefaultPreset() {
+  return {
+    name: '默认预设',
+    params: {
+      temperature: 1, frequency_penalty: 0, presence_penalty: 0,
+      top_p: 1, top_k: 0, top_a: 1, min_p: 0,
+      repetition_penalty: 1, max_context: 2000000, max_tokens: 32000, stream: true
+    },
+    prompts: [
+      { id: 'chatHistory', name: 'Chat History', role: 'system', marker: true, enabled: true, content: '', injection_position: 0, injection_depth: 4 },
+      { id: 'worldInfoAfter', name: 'World Info (after)', role: 'system', marker: true, enabled: true, content: '', injection_position: 0, injection_depth: 4 },
+      { id: 'worldInfoBefore', name: 'World Info (before)', role: 'system', marker: true, enabled: true, content: '', injection_position: 0, injection_depth: 4 },
+      { id: 'charDescription', name: 'Char Description', role: 'system', marker: true, enabled: true, content: '', injection_position: 0, injection_depth: 4 },
+      { id: 'charPersonality', name: 'Char Personality', role: 'system', marker: true, enabled: true, content: '', injection_position: 0, injection_depth: 4 },
+      { id: 'scenario', name: 'Scenario', role: 'system', marker: true, enabled: true, content: '', injection_position: 0, injection_depth: 4 },
+      { id: 'personaDescription', name: 'Persona Description', role: 'system', marker: true, enabled: true, content: '', injection_position: 0, injection_depth: 4 },
+      { id: 'chatExamples', name: 'Chat Examples', role: 'user', marker: true, enabled: true, content: '', injection_position: 0 },
+      { id: 'jailbreak', name: 'Jailbreak', role: 'system', marker: false, enabled: true, content: "Write {{char}}'s next reply in a fictional chat between {{char}} and {{user}}. Write 1 reply only in internet RP prose, italicize actions, and avoid writing {{user}}'s actions or dialogue.", injection_position: 0, injection_depth: 4, forbid_overrides: false, injection_order: 100 },
+    ]
+  };
+}
+
+// ===== Preset List Management =====
+let presetList = [];
+let currentPresetId = null;
+let isModified = false;
+
+function initPresets() {
+  const saved = localStorage.getItem('qinjiuguan_presets');
+  if (saved) {
+    try {
+      const data = JSON.parse(saved);
+      presetList = data.list || [];
+      currentPresetId = data.currentId || null;
+    } catch(e) {
+      presetList = [];
+    }
+  }
+  // Ensure default exists
+  if (!presetList.find(p => p.id === 'default')) {
+    presetList.unshift({ id: 'default', isDefault: true, ...getDefaultPreset() });
+  }
+  if (!currentPresetId || !presetList.find(p => p.id === currentPresetId)) {
+    currentPresetId = 'default';
+  }
+}
+
+function saveToLocal() {
+  localStorage.setItem('qinjiuguan_presets', JSON.stringify({
+    list: presetList,
+    currentId: currentPresetId
+  }));
+}
+
+function getCurrentPreset() {
+  return presetList.find(p => p.id === currentPresetId);
+}
+
+function updateTitle() {
+  const p = getCurrentPreset();
+  document.getElementById('presetTitleText').textContent = '预设 - ' + p.name;
+  document.getElementById('modifiedDot').style.display = isModified ? 'inline-block' : 'none';
+}
+
+function markModified() {
+  isModified = true;
+  document.getElementById('modifiedDot').style.display = 'inline-block';
+}
+
+function clearModified() {
+  isModified = false;
+  document.getElementById('modifiedDot').style.display = 'none';
+}
+
+let currentTab = 'params';
+let expandedPrompt = null;
+let editingPromptIdx = null;
+
+// ===== Tab Switching =====
+function switchTab(el, tab) {
+  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  currentTab = tab;
+  expandedPrompt = null;
+  renderContent();
+}
+
+// ===== Render Content =====
+function renderContent() {
+  const container = document.getElementById('contentArea');
+  const preset = getCurrentPreset();
+  if (!preset) return;
+
+  if (currentTab === 'params') {
+    renderParams(container, preset);
+  } else {
+    renderPrompts(container, preset);
+  }
+}
+
+function renderParams(container, preset) {
+  const p = preset.params;
+  container.innerHTML = `
+    <div class="section-label">生成参数</div>
+    <div class="param-card">
+      <div class="param-row">
+        <span class="param-label">Temperature</span>
+        <span class="param-value" id="pTemp">${p.temperature}</span>
+      </div>
+      <input type="range" class="param-slider" min="0" max="200" value="${p.temperature*100}" oninput="updateParam('pTemp', this.value/100, 2)">
+    </div>
+    <div class="param-card">
+      <div class="param-row">
+        <span class="param-label">Top P</span>
+        <span class="param-value" id="pTopP">${p.top_p}</span>
+      </div>
+      <input type="range" class="param-slider" min="0" max="100" value="${p.top_p*100}" oninput="updateParam('pTopP', this.value/100, 2)">
+    </div>
+    <div class="param-card">
+      <div class="param-row">
+        <span class="param-label">Top K</span>
+        <span class="param-value" id="pTopK">${p.top_k}</span>
+      </div>
+      <input type="range" class="param-slider" min="0" max="200" value="${p.top_k}" oninput="updateParam('pTopK', this.value, 0)">
+    </div>
+    <div class="param-card">
+      <div class="param-row">
+        <span class="param-label">Top A</span>
+        <span class="param-value" id="pTopA">${p.top_a}</span>
+      </div>
+      <input type="range" class="param-slider" min="0" max="100" value="${p.top_a*100}" oninput="updateParam('pTopA', this.value/100, 2)">
+    </div>
+    <div class="param-card">
+      <div class="param-row">
+        <span class="param-label">Min P</span>
+        <span class="param-value" id="pMinP">${p.min_p}</span>
+      </div>
+      <input type="range" class="param-slider" min="0" max="100" value="${p.min_p*100}" oninput="updateParam('pMinP', this.value/100, 2)">
+    </div>
+    <div class="param-card">
+      <div class="param-row">
+        <span class="param-label">Frequency Penalty</span>
+        <span class="param-value" id="pFreq">${p.frequency_penalty}</span>
+      </div>
+      <input type="range" class="param-slider" min="0" max="200" value="${p.frequency_penalty*100}" oninput="updateParam('pFreq', this.value/100, 2)">
+    </div>
+    <div class="param-card">
+      <div class="param-row">
+        <span class="param-label">Presence Penalty</span>
+        <span class="param-value" id="pPres">${p.presence_penalty}</span>
+      </div>
+      <input type="range" class="param-slider" min="0" max="200" value="${p.presence_penalty*100}" oninput="updateParam('pPres', this.value/100, 2)">
+    </div>
+    <div class="param-card">
+      <div class="param-row">
+        <span class="param-label">Repetition Penalty</span>
+        <span class="param-value" id="pRep">${p.repetition_penalty}</span>
+      </div>
+      <input type="range" class="param-slider" min="100" max="200" value="${p.repetition_penalty*100}" oninput="updateParam('pRep', this.value/100, 2)">
+    </div>
+    <div class="section-label">上下文与输出</div>
+    <div class="param-card">
+      <div class="param-row">
+        <span class="param-label">Max Context</span>
+        <span class="param-value" id="pCtx">${(p.max_context/1000).toFixed(0)}K</span>
+      </div>
+      <input type="range" class="param-slider" min="1000" max="2000000" step="1000" value="${p.max_context}" oninput="updateParam('pCtx', (this.value/1000).toFixed(0)+'K', 0)">
+    </div>
+    <div class="param-card">
+      <div class="param-row">
+        <span class="param-label">Max Tokens</span>
+        <span class="param-value" id="pTokens">${p.max_tokens}</span>
+      </div>
+      <input type="range" class="param-slider" min="64" max="128000" step="64" value="${p.max_tokens}" oninput="updateParam('pTokens', this.value, 0)">
+    </div>
+  `;
+}
+
+function renderPrompts(container, preset) {
+  const markers = preset.prompts.filter(p => p.marker);
+  const systemPrompts = preset.prompts.filter(p => !p.marker && p.enabled);
+  const toggleable = preset.prompts.filter(p => !p.marker && !p.enabled);
+
+  let html = '';
+  html += '<div class="section-label">系统指令 (' + systemPrompts.length + ')</div>';
+  systemPrompts.forEach(p => { html += renderPromptCard(p, preset.prompts.indexOf(p)); });
+
+  html += '<div class="section-label">可开关指令 (' + toggleable.length + ')</div>';
+  toggleable.forEach(p => { html += renderPromptCard(p, preset.prompts.indexOf(p)); });
+
+  html += '<div class="section-label">系统占位符 (' + markers.length + ')</div>';
+  markers.forEach(p => { html += renderPromptCard(p, preset.prompts.indexOf(p)); });
+
+  container.innerHTML = html;
+}
+
+function renderPromptCard(p, idx) {
+  const isExpanded = expandedPrompt === idx;
+  const roleClass = p.role === 'system' ? 'system' : (p.role === 'user' ? 'user' : 'assistant');
+  const roleLabel = p.role === 'system' ? 'System' : (p.role === 'user' ? 'User' : 'Assistant');
+
+  const toggleOnclick = p.marker ? '' : 'onclick="event.stopPropagation();toggleEnabled(' + idx + ')"';
+  const expandHtml = p.content ? '<div class="prompt-text">' + escapeHtml(p.content) + '</div>' : '<div style="padding:12px 0;color:var(--text-muted);font-size:12px">内容由系统自动填充</div>';
+  const editHtml = !p.marker ? '<div class="prompt-edit-btn" onclick="event.stopPropagation();editPrompt(' + idx + ')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>编辑内容</div>' : '';
+
+  return '<div class="prompt-card ' + (isExpanded ? 'expanded' : '') + '">' +
+    '<div class="prompt-header" onclick="togglePrompt(' + idx + ')">' +
+      '<div class="prompt-toggle ' + (p.marker ? '' : (p.enabled ? 'on' : '')) + '" ' + toggleOnclick + '></div>' +
+      '<div class="prompt-info">' +
+        '<div class="prompt-name">' + p.name + '</div>' +
+        '<div class="prompt-meta">' +
+          '<span class="prompt-badge ' + roleClass + '">' + roleLabel + '</span>' +
+          (p.marker ? '<span class="prompt-badge marker">Marker</span>' : '') +
+          (p.forbid_overrides ? '<span style="color:var(--orange);font-size:10px">🔒</span>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="prompt-arrow">▼</div>' +
+    '</div>' +
+    '<div class="prompt-content"><div class="prompt-body">' +
+      expandHtml + editHtml +
+    '</div></div></div>';
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// ===== Interactions =====
+function togglePrompt(idx) {
+  expandedPrompt = expandedPrompt === idx ? null : idx;
+  renderContent();
+}
+
+function toggleEnabled(idx) {
+  const preset = getCurrentPreset();
+  preset.prompts[idx].enabled = !preset.prompts[idx].enabled;
+  markModified();
+  renderContent();
+}
+
+function editPrompt(idx) {
+  editingPromptIdx = idx;
+  const preset = getCurrentPreset();
+  const p = preset.prompts[idx];
+  document.getElementById('editTitle').textContent = p.name;
+  document.getElementById('editContent').value = p.content;
+  document.getElementById('editOverlay').classList.add('show');
+}
+
+function hideEditSheet() {
+  document.getElementById('editOverlay').classList.remove('show');
+}
+
+function savePrompt() {
+  if (editingPromptIdx !== null) {
+    const preset = getCurrentPreset();
+    preset.prompts[editingPromptIdx].content = document.getElementById('editContent').value;
+    markModified();
+    renderContent();
+  }
+  hideEditSheet();
+}
+
+function updateParam(id, value, decimals) {
+  const preset = getCurrentPreset();
+  document.getElementById(id).textContent = typeof value === 'number' ? value.toFixed(decimals) : value;
+  // Map id back to param key
+  const paramMap = { pTemp:'temperature', pTopP:'top_p', pTopK:'top_k', pTopA:'top_a', pMinP:'min_p', pFreq:'frequency_penalty', pPres:'presence_penalty', pRep:'repetition_penalty', pTokens:'max_tokens' };
+  if (paramMap[id]) {
+    preset.params[paramMap[id]] = typeof value === 'number' ? value : parseFloat(value);
+    markModified();
+  } else if (id === 'pCtx') {
+    preset.params.max_context = parseInt(value) || parseInt(String(value).replace('K','')) * 1000;
+    markModified();
+  }
+}
+
+// ===== Preset List =====
+function showPresetList() {
+  renderPresetListItems();
+  document.getElementById('presetListOverlay').classList.add('show');
+}
+
+function hidePresetList() {
+  document.getElementById('presetListOverlay').classList.remove('show');
+}
+
+function renderPresetListItems() {
+  const container = document.getElementById('presetListItems');
+  let html = '';
+  presetList.forEach(p => {
+    const isCurrent = p.id === currentPresetId;
+    const promptCount = p.prompts ? p.prompts.length : 0;
+    html += `
+      <div class="preset-item ${isCurrent ? 'current' : ''}" onclick="switchPreset('${p.id}')">
+        <div class="preset-item-icon">${p.isDefault ? '⚙️' : '📋'}</div>
+        <div class="preset-item-info">
+          <div class="preset-item-name">${p.name}${p.isDefault ? '<span class="preset-tag">默认</span>' : ''}</div>
+          <div class="preset-item-meta">${promptCount} 个 Prompt</div>
+        </div>
+        ${isCurrent ? '<div class="preset-item-check">✓</div>' : ''}
+        ${!p.isDefault ? `<div class="preset-item-del" onclick="event.stopPropagation();confirmDeletePreset('${p.id}','${p.name}')">×</div>` : ''}
+      </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function switchPreset(id) {
+  if (isModified) {
+    if (!confirm('当前预设有未保存的修改，切换后将丢失。确定切换吗？')) return;
+  }
+  currentPresetId = id;
+  isModified = false;
+  expandedPrompt = null;
+  saveToLocal();
+  updateTitle();
+  renderContent();
+  hidePresetList();
+}
+
+// ===== More Menu =====
+function toggleMoreMenu(e) {
+  e.stopPropagation();
+  const menu = document.getElementById('moreMenu');
+  const preset = getCurrentPreset();
+  const deleteBtn = document.getElementById('deleteMenuBtn');
+  deleteBtn.style.display = preset.isDefault ? 'none' : 'flex';
+  menu.classList.toggle('show');
+}
+
+function hideMoreMenu() {
+  document.getElementById('moreMenu').classList.remove('show');
+}
+
+// ===== Save =====
+function savePreset() {
+  clearModified();
+  saveToLocal();
+  updateTitle();
+}
+
+function showSaveAsSheet() {
+  const preset = getCurrentPreset();
+  document.getElementById('saveAsName').value = preset.name + ' 副本';
+  document.getElementById('saveAsOverlay').classList.add('show');
+  setTimeout(() => document.getElementById('saveAsName').select(), 100);
+}
+
+function hideSaveAsSheet() {
+  document.getElementById('saveAsOverlay').classList.remove('show');
+}
+
+function saveAsPreset() {
+  const name = document.getElementById('saveAsName').value.trim();
+  if (!name) { alert('请输入预设名称'); return; }
+
+  const src = getCurrentPreset();
+  const newId = 'preset_' + Date.now();
+  const newPreset = {
+    id: newId,
+    isDefault: false,
+    name: name,
+    params: JSON.parse(JSON.stringify(src.params)),
+    prompts: JSON.parse(JSON.stringify(src.prompts))
+  };
+
+  presetList.push(newPreset);
+  currentPresetId = newId;
+  isModified = false;
+  saveToLocal();
+  updateTitle();
+  renderContent();
+  hideSaveAsSheet();
+}
+
+// ===== Delete =====
+let pendingDeleteId = null;
+
+function confirmDeletePreset(id, name) {
+  if (id === undefined) {
+    const preset = getCurrentPreset();
+    id = preset.id;
+    name = preset.name;
+  }
+  pendingDeleteId = id;
+  document.getElementById('confirmTitle').textContent = '确认删除';
+  document.getElementById('confirmMsg').textContent = `确定要删除预设「${name}」吗？此操作不可撤销。`;
+  document.getElementById('confirmAction').className = 'confirm-btn danger';
+  document.getElementById('confirmAction').textContent = '删除';
+  document.getElementById('confirmAction').onclick = deletePresetConfirmed;
+  document.getElementById('confirmOverlay').classList.add('show');
+}
+
+function deletePresetConfirmed() {
+  if (!pendingDeleteId) return;
+  presetList = presetList.filter(p => p.id !== pendingDeleteId);
+  if (currentPresetId === pendingDeleteId) {
+    currentPresetId = 'default';
+    isModified = false;
+    expandedPrompt = null;
+  }
+  saveToLocal();
+  updateTitle();
+  renderContent();
+  hideConfirm();
+  // Refresh preset list if open
+  if (document.getElementById('presetListOverlay').classList.contains('show')) {
+    renderPresetListItems();
+  }
+}
+
+function hideConfirm() {
+  document.getElementById('confirmOverlay').classList.remove('show');
+  pendingDeleteId = null;
+}
+
+// ===== Create Empty =====
+function createEmptyPreset() {
+  const newId = 'preset_' + Date.now();
+  const newPreset = {
+    id: newId,
+    isDefault: false,
+    name: '新建预设',
+    params: {
+      temperature: 1, frequency_penalty: 0, presence_penalty: 0,
+      top_p: 1, top_k: 0, top_a: 1, min_p: 0,
+      repetition_penalty: 1, max_context: 2000000, max_tokens: 8192, stream: true
+    },
+    prompts: [
+      { id: 'chatHistory', name: 'Chat History', role: 'system', marker: true, enabled: true, content: '', injection_position: 0, injection_depth: 4 },
+      { id: 'worldInfoAfter', name: 'World Info (after)', role: 'system', marker: true, enabled: true, content: '', injection_position: 0, injection_depth: 4 },
+      { id: 'charDescription', name: 'Char Description', role: 'system', marker: true, enabled: true, content: '', injection_position: 0, injection_depth: 4 },
+    ]
+  };
+
+  presetList.push(newPreset);
+  currentPresetId = newId;
+  isModified = false;
+  expandedPrompt = null;
+  saveToLocal();
+  updateTitle();
+  renderContent();
+  hidePresetList();
+}
+
+// ===== Export =====
+function exportPreset() {
+  const preset = getCurrentPreset();
+  const exportData = {
+    name: preset.name,
+    temperature: preset.params.temperature,
+    frequency_penalty: preset.params.frequency_penalty,
+    presence_penalty: preset.params.presence_penalty,
+    top_p: preset.params.top_p,
+    top_k: preset.params.top_k,
+    top_a: preset.params.top_a,
+    min_p: preset.params.min_p,
+    repetition_penalty: preset.params.repetition_penalty,
+    max_context: preset.params.max_context,
+    max_tokens: preset.params.max_tokens,
+    stream: preset.params.stream,
+    prompts: preset.prompts.map(p => ({
+      name: p.name, role: p.role, content: p.content,
+      marker: p.marker, enabled: p.enabled,
+      injection_position: p.injection_position,
+      injection_depth: p.injection_depth,
+      forbid_overrides: p.forbid_overrides || false,
+      injection_order: p.injection_order || 100
+    }))
+  };
+
+  const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = preset.name + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ===== Import =====
+function showImportSheet() {
+  pendingPresetData = null;
+  document.getElementById('importFileName').style.display = 'none';
+  document.getElementById('presetFileInput').value = '';
+  document.getElementById('importPresetName').value = '';
+  document.getElementById('importOverlay').classList.add('show');
+}
+
+function hideImportSheet() {
+  document.getElementById('importOverlay').classList.remove('show');
+  pendingPresetData = null;
+}
+
+let pendingPresetData = null;
+
+function handlePresetFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      pendingPresetData = parseSillyTavernPreset(data);
+      document.getElementById('importFileName').textContent = file.name;
+      document.getElementById('importFileName').style.display = 'block';
+      // 自动填充名称输入框
+      const nameInput = document.getElementById('importPresetName');
+      nameInput.value = pendingPresetData.name || file.name.replace('.json', '');
+    } catch(err) {
+      alert('解析预设文件失败：' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function parseSillyTavernPreset(data) {
+  const params = {
+    temperature: data.temperature ?? 1, frequency_penalty: data.frequency_penalty ?? 0,
+    presence_penalty: data.presence_penalty ?? 0, top_p: data.top_p ?? 1,
+    top_k: data.top_k ?? 0, top_a: data.top_a ?? 1, min_p: data.min_p ?? 0,
+    repetition_penalty: data.repetition_penalty ?? 1, max_context: data.max_context ?? 2000000,
+    max_tokens: data.max_tokens ?? 8192, stream: data.stream ?? true
+  };
+
+  // 尝试多个可能的名称字段
+  const name = data.name || data.preset_name || data.title || '';
+
+  const prompts = [];
+  if (Array.isArray(data.prompts)) {
+    data.prompts.forEach(p => {
+      prompts.push({
+        id: p.id || p.name || ('prompt_' + Math.random().toString(36).slice(2,8)),
+        name: p.name || 'Unnamed', role: p.role || 'system',
+        marker: p.marker ?? false, enabled: p.enabled ?? true,
+        content: p.content || '', injection_position: p.injection_position ?? 0,
+        injection_depth: p.injection_depth ?? 4,
+        forbid_overrides: p.forbid_overrides ?? false,
+        injection_order: p.injection_order ?? 100
+      });
+    });
+  }
+
+  return { name: name, params, prompts };
+}
+
+function confirmImportPreset() {
+  if (!pendingPresetData) { alert('请先选择预设文件'); return; }
+
+  const nameInput = document.getElementById('importPresetName');
+  const customName = nameInput.value.trim();
+  if (!customName) {
+    alert('请输入预设名称');
+    return;
+  }
+
+  const newId = 'preset_' + Date.now();
+  const newPreset = { id: newId, isDefault: false, ...pendingPresetData, name: customName };
+  presetList.push(newPreset);
+  currentPresetId = newId;
+  isModified = false;
+  expandedPrompt = null;
+  saveToLocal();
+  updateTitle();
+  renderContent();
+  hideImportSheet();
+  nameInput.value = '';
+}
+
+// ===== Click outside to close menus =====
+document.addEventListener('click', function(e) {
+  const moreMenu = document.getElementById('moreMenu');
+  if (moreMenu.classList.contains('show') && !moreMenu.contains(e.target)) {
+    hideMoreMenu();
+  }
+});
+
+// ===== Init =====
+initPresets();
+updateTitle();
+renderContent();
+</script>
+
+</body>
+</html>

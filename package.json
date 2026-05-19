@@ -1,0 +1,17 @@
+{
+  "name": "light-tavern",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "app",
+    "server"
+  ],
+  "scripts": {
+    "dev:app": "cd app && npm run dev",
+    "dev:server": "cd server && npm run dev",
+    "build:app": "cd app && npm run build",
+    "build:server": "cd server && npm run build",
+    "cap:sync": "cd app && npx cap sync android",
+    "cap:run": "cd app && npx cap run android"
+  }
+}

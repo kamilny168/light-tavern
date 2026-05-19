@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>轻酒馆 - 世界书</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #f5f5f5;
+  --bg-white: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --border: #e8e8e8;
+  --blue: #208eff;
+  --green: #4caf50;
+  --orange: #e65100;
+  --red: #e53935;
+  --font: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --phone-width: 390px;
+  --phone-height: 844px;
+}
+
+body {
+  background: #e0e0e0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text-primary);
+  overflow: auto;
+  padding-top: 20px;
+}
+
+.scale-wrapper { transform-origin: top center; }
+
+.phone-frame {
+  width: var(--phone-width);
+  height: var(--phone-height);
+  background: var(--bg-white);
+  border-radius: 44px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.status-bar {
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 28px 8px;
+  font-size: 15px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.top-bar {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+
+.top-bar-back {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.top-bar-back:active { background: #f0f0f0; }
+.top-bar-back img { width: 22px; height: 22px; }
+
+.top-bar-title { flex: 1; text-align: left; font-size: 17px; font-weight: 600; }
+
+.top-bar-actions { display: flex; align-items: center; gap: 4px; }
+
+.top-bar-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.top-bar-btn:active { background: #f0f0f0; }
+.top-bar-btn svg { color: var(--text-primary); }
+
+/* ===== Content ===== */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+.content::-webkit-scrollbar { width: 0; }
+
+/* ===== World Book Card ===== */
+.wb-card {
+  margin: 0 16px 10px;
+  background: var(--bg-white);
+  border-radius: 14px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+
+.wb-card-header {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+  gap: 12px;
+}
+
+.wb-card-header:active { background: #f8f8f8; }
+
+.wb-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(32,142,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+.wb-card-info { flex: 1; min-width: 0; }
+
+.wb-card-name {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.wb-card-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.wb-card-meta .active-count {
+  color: var(--green);
+  font-weight: 500;
+}
+
+.wb-card-arrow {
+  color: var(--text-muted);
+  font-size: 14px;
+  transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.wb-card.expanded .wb-card-arrow {
+  transform: rotate(180deg);
+}
+
+/* ===== Entry List ===== */
+.wb-entries {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.wb-card.expanded .wb-entries {
+  max-height: 5000px;
+}
+
+.entry-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.entry-item:active { background: #f8f8f8; }
+
+.entry-toggle {
+  width: 36px;
+  height: 22px;
+  border-radius: 11px;
+  background: #e0e0e0;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.entry-toggle.on { background: var(--green); }
+
+.entry-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.entry-toggle.on::after { transform: translateX(14px); }
+
+.entry-content { flex: 1; min-width: 0; }
+
+.entry-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.entry-name {
+  font-size: 14px;
+  font-weight: 500;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.entry-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.entry-badge.constant {
+  background: rgba(230,81,0,0.1);
+  color: var(--orange);
+}
+
+.entry-badge.order {
+  background: rgba(0,0,0,0.05);
+  color: var(--text-muted);
+}
+
+.entry-badge.position {
+  background: rgba(32,142,255,0.08);
+  color: var(--blue);
+}
+
+.entry-badge.probability {
+  background: rgba(76,175,80,0.1);
+  color: var(--green);
+}
+
+.entry-badge.selective {
+  background: rgba(32,142,255,0.08);
+  color: var(--blue);
+}
+
+.entry-keys {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+  line-height: 1.4;
+}
+
+.entry-keys strong {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.entry-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.entry-edit-hint {
+  font-size: 11px;
+  color: var(--blue);
+  margin-top: 4px;
+}
+
+/* ===== Add Button ===== */
+.add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 16px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(32,142,255,0.06);
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.add-btn:active { background: rgba(32,142,255,0.12); }
+.add-btn svg { width: 20px; height: 20px; }
+
+/* ===== Bottom Sheet ===== */
+.bottom-sheet-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0);
+  z-index: 200;
+  display: none;
+  align-items: flex-end;
+  transition: background 0.3s ease;
+}
+.bottom-sheet-overlay.show {
+  display: flex;
+  background: rgba(0,0,0,0.45);
+}
+
+.bottom-sheet {
+  width: 100%;
+  max-height: 70%;
+  background: var(--bg-white);
+  border-radius: 16px 16px 0 0;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  display: flex;
+  flex-direction: column;
+}
+.bottom-sheet-overlay.show .bottom-sheet {
+  transform: translateY(0);
+}
+
+.sheet-header {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.sheet-title { font-size: 17px; font-weight: 600; }
+
+.sheet-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+.sheet-close:active { background: #e0e0e0; }
+
+.sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+.sheet-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.sheet-item:active { background: #f0f0f0; }
+.sheet-item svg { flex-shrink: 0; color: var(--text-secondary); }
+
+/* ===== Edit Form ===== */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: var(--font);
+  color: var(--text-primary);
+  background: var(--bg-white);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus {
+  border-color: var(--blue);
+}
+
+.form-textarea {
+  min-height: 80px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.form-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.form-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.form-toggle-label {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.toggle {
+  width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  background: #e0e0e0;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+  flex-shrink: 0;
+}
+
+.toggle.on { background: var(--green); }
+
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.toggle.on::after { transform: translateX(18px); }
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  padding-bottom: 20px;
+}
+
+.form-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+}
+
+.form-btn.primary {
+  background: var(--blue);
+  color: white;
+  border: none;
+}
+
+.form-btn.primary:active { background: #1a7ae6; }
+
+.form-btn.secondary {
+  background: #f0f0f0;
+  color: var(--text-primary);
+  border: none;
+}
+
+.form-btn.secondary:active { background: #e0e0e0; }
+
+.form-btn.danger {
+  background: rgba(229,57,53,0.08);
+  color: var(--red);
+  border: none;
+}
+
+.form-btn.danger:active { background: rgba(229,57,53,0.15); }
+
+/* ===== Home Indicator ===== */
+.home-indicator {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.home-indicator-bar {
+  width: 134px;
+  height: 5px;
+  background: #1a1a1a;
+  border-radius: 3px;
+}
+
+/* ===== Import Drop Zone ===== */
+.import-drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: 14px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.import-drop-zone:hover,
+.import-drop-zone.dragover {
+  border-color: var(--blue);
+  background: rgba(32,142,255,0.04);
+}
+
+/* ===== Preview Entry ===== */
+.preview-wb {
+  margin-bottom: 16px;
+}
+
+.preview-wb-name {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.preview-wb-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.preview-entry {
+  padding: 10px 12px;
+  background: #f8f8f8;
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
+.preview-entry-name {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.preview-entry-keys {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+</style>
+</head>
+<body>
+
+<div class="scale-wrapper" id="scaleWrapper">
+<div class="phone-frame">
+  <div class="app-shell">
+
+    <div class="status-bar">
+      <span>9:41</span>
+      <span style="display:flex;align-items:center;gap:6px;">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="5" width="3" height="7" rx="0.5" opacity="0.3"/><rect x="4.5" y="3" width="3" height="9" rx="0.5" opacity="0.5"/><rect x="9" y="1" width="3" height="11" rx="0.5" opacity="0.7"/><rect x="13.5" y="0" width="3" height="12" rx="0.5"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2C5.5 2 3.2 3 1.5 4.7l1.4 1.4C4.3 4.7 6.1 4 8 4s3.7.7 5.1 2.1l1.4-1.4C12.8 3 10.5 2 8 2z" opacity="0.3"/><path d="M8 6C6.6 6 5.3 6.5 4.3 7.4l1.4 1.4C6.1 8.3 7 8 8 8s1.9.3 2.3.8l1.4-1.4C10.7 6.5 9.4 6 8 6z" opacity="0.6"/><circle cx="8" cy="11" r="1.5"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="currentColor"><rect x="0" y="0" width="22" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><rect x="23" y="3.5" width="2" height="5" rx="1" opacity="0.4"/><rect x="1.5" y="1.5" width="17" height="9" rx="1.5" fill="#1a1a1a"/></svg>
+      </span>
+    </div>
+
+    <div class="top-bar">
+      <div class="top-bar-back" onclick="goBack()">
+        <img src="assets/返回.png" alt="返回">
+      </div>
+      <div class="top-bar-title">世界书</div>
+      <div class="top-bar-actions">
+        <div class="top-bar-btn" onclick="showImportSheet()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <div class="top-bar-btn" onclick="showAddSheet()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="content" id="wbList"></div>
+
+    <div class="home-indicator">
+      <div class="home-indicator-bar"></div>
+    </div>
+
+  </div>
+
+  <!-- Add Sheet -->
+  <div class="bottom-sheet-overlay" id="addOverlay" onclick="hideAddSheet()">
+    <div class="bottom-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-header">
+        <div class="sheet-title">新建世界书</div>
+        <div class="sheet-close" onclick="hideAddSheet()">×</div>
+      </div>
+      <div class="sheet-body">
+        <div class="form-group">
+          <label class="form-label">世界书名称</label>
+          <input class="form-input" id="newWbName" placeholder="输入世界书名称">
+        </div>
+        <div class="form-actions">
+          <div class="form-btn secondary" onclick="hideAddSheet()">取消</div>
+          <div class="form-btn primary" onclick="createWorldBook()">创建</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Entry Sheet -->
+  <div class="bottom-sheet-overlay" id="editOverlay" onclick="hideEditSheet()">
+    <div class="bottom-sheet" onclick="event.stopPropagation()" style="max-height:85%">
+      <div class="sheet-header">
+        <div class="sheet-title" id="editTitle">编辑条目</div>
+        <div class="sheet-close" onclick="hideEditSheet()">×</div>
+      </div>
+      <div class="sheet-body" id="editBody">
+        <div class="form-group">
+          <label class="form-label">Comment（条目名称）</label>
+          <input class="form-input" id="editComment" placeholder="如：魔法学院">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Key（主要触发词）</label>
+          <input class="form-input" id="editKey" placeholder="用逗号分隔，如：魔法,学院,咒语">
+          <div class="form-hint">聊天中出现这些词时注入 content</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Secondary Key（次要触发词）</label>
+          <input class="form-input" id="editKeySecondary" placeholder="用逗号分隔，可留空">
+          <div class="form-hint">配合 Selective 模式使用</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Content（注入内容）</label>
+          <textarea class="form-input form-textarea" id="editContent" placeholder="注入到 AI 上下文的内容"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Order（优先级）</label>
+            <input class="form-input" id="editOrder" type="number" value="100">
+            <div class="form-hint">越小越优先</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Probability（概率 %）</label>
+            <input class="form-input" id="editProbability" type="number" value="100" min="0" max="100">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Position（注入位置）</label>
+          <select class="form-input" id="editPosition">
+            <option value="0">在角色描述之前</option>
+            <option value="1">在角色描述之后</option>
+          </select>
+        </div>
+
+        <div class="form-toggle-row">
+          <span class="form-toggle-label">Constant（常驻注入）</span>
+          <div class="toggle" id="editConstant" onclick="this.classList.toggle('on')"></div>
+        </div>
+
+        <div class="form-toggle-row">
+          <span class="form-toggle-label">Selective（选择性匹配）</span>
+          <div class="toggle" id="editSelective" onclick="this.classList.toggle('on')"></div>
+        </div>
+
+        <div class="form-actions">
+          <div class="form-btn danger" onclick="deleteEntry()">删除</div>
+          <div class="form-btn secondary" onclick="hideEditSheet()">取消</div>
+          <div class="form-btn primary" onclick="saveEditedEntry()">保存</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import World Book Sheet -->
+  <div class="bottom-sheet-overlay" id="importOverlay" onclick="hideImportSheet()">
+    <div class="bottom-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-header">
+        <div class="sheet-title">导入世界书</div>
+        <div class="sheet-close" onclick="hideImportSheet()">×</div>
+      </div>
+      <div class="sheet-body">
+        <div class="import-drop-zone" id="dropZone">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--blue);margin-bottom:12px">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <div style="font-size:15px;font-weight:500;margin-bottom:4px">拖放世界书文件到这里</div>
+          <div style="font-size:13px;color:var(--text-muted)">支持 SillyTavern 世界书 JSON 格式</div>
+          <div class="form-btn primary" style="margin-top:16px;width:auto;padding:10px 24px" onclick="simulateImport()">选择文件</div>
+        </div>
+        <div style="margin-top:20px;padding:14px;background:rgba(32,142,255,0.06);border-radius:10px">
+          <div style="font-size:13px;font-weight:500;margin-bottom:8px;color:var(--blue)">支持的格式</div>
+          <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">
+            <div>• SillyTavern 世界书 (.json)</div>
+            <div>• 角色卡内嵌 character_book</div>
+            <div>• TavernAI 世界书格式</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Preview Sheet -->
+  <div class="bottom-sheet-overlay" id="previewOverlay" onclick="hidePreviewSheet()">
+    <div class="bottom-sheet" onclick="event.stopPropagation()" style="max-height:80%">
+      <div class="sheet-header">
+        <div class="sheet-title">导入预览</div>
+        <div class="sheet-close" onclick="hidePreviewSheet()">×</div>
+      </div>
+      <div class="sheet-body" id="previewBody">
+        <div style="margin-bottom:16px;padding:12px;background:rgba(76,175,80,0.08);border-radius:10px;display:flex;align-items:center;gap:10px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4caf50" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <div>
+            <div style="font-size:14px;font-weight:500">解析成功</div>
+            <div style="font-size:12px;color:var(--text-muted)" id="previewInfo">发现 3 个世界书，共 8 个条目</div>
+          </div>
+        </div>
+        <div id="previewList"></div>
+        <div class="form-actions">
+          <div class="form-btn secondary" onclick="hidePreviewSheet()">取消</div>
+          <div class="form-btn primary" onclick="confirmImport()">确认导入</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+function scalePhone() {
+  const wrapper = document.getElementById('scaleWrapper');
+  const phoneW = 390, phoneH = 844;
+  const pad = 40;
+  const scale = Math.min(1, (window.innerWidth - pad) / phoneW, (window.innerHeight - pad) / phoneH);
+  wrapper.style.transform = `scale(${scale})`;
+}
+scalePhone();
+window.addEventListener('resize', scalePhone);
+
+function goBack() { window.location.href = '01-home.html'; }
+
+const worldBooks = [
+  {
+    name: '奇幻世界设定',
+    entries: [
+      {
+        comment: '魔法学院',
+        key: ['魔法', '学院', '咒语'],
+        keysecondary: ['学徒', '教授'],
+        content: '埃特尼亚魔法学院是大陆最负盛名的魔法学府，建于第三纪元，由大魔导师阿尔贝创立。学院位于悬浮山脉之巅，终年被云雾环绕。这里教授六大魔法学派：元素、变化、塑能、防护、咒法和预言。',
+        constant: false,
+        order: 100,
+        position: 0,
+        disable: false,
+        probability: 100,
+        selective: true
+      },
+      {
+        comment: '龙族背景',
+        key: ['龙', '龙族', '龙息'],
+        keysecondary: ['鳞片', '翅膀'],
+        content: '龙族是上古时代最强大的种族之一，拥有悠久的历史和强大的魔法天赋。每条龙在成年时会经历"龙焰觉醒"，获得独特的元素属性。龙族社会以长老议会为核心，遵循古老的龙语法律。',
+        constant: false,
+        order: 90,
+        position: 0,
+        disable: false,
+        probability: 100,
+        selective: false
+      },
+      {
+        comment: '精灵森林',
+        key: ['精灵', '森林', '树'],
+        keysecondary: ['弓箭', '长耳'],
+        content: '翡翠森林是精灵族的故乡，参天古树高达百米，树冠层形成了天然的城市。精灵与自然和谐共生，拥有超过万年的文明传承。他们的建筑与树木融为一体，从不砍伐活树。',
+        constant: true,
+        order: 80,
+        position: 1,
+        disable: false,
+        probability: 100,
+        selective: false
+      },
+      {
+        comment: '王国历史',
+        key: ['王国', '国王', '骑士'],
+        keysecondary: ['王室', '加冕'],
+        content: '洛伦王国建立于第一纪元末期，由统一大陆的七位骑士共同创立。王国实行封建制度，国王由贵族议会选举产生。王室纹章为金色雄狮持剑，象征勇气与正义。',
+        constant: false,
+        order: 100,
+        position: 0,
+        disable: true,
+        probability: 80,
+        selective: false
+      }
+    ]
+  },
+  {
+    name: '现代都市',
+    entries: [
+      {
+        comment: '公司设定',
+        key: ['公司', '办公室', '同事'],
+        keysecondary: ['老板', '加班'],
+        content: '星辉科技有限公司，成立于2019年，专注于人工智能和大数据领域。公司位于市中心CBD的星辉大厦28层，员工约200人。公司文化偏向扁平化管理，但最近由于业绩压力，加班文化逐渐盛行。',
+        constant: false,
+        order: 100,
+        position: 0,
+        disable: false,
+        probability: 100,
+        selective: false
+      },
+      {
+        comment: '城市地图',
+        key: ['城市', '街道', '地铁'],
+        keysecondary: ['公交', '出租车'],
+        content: '故事发生在星城，一座人口超过1000万的现代化大都市。城市分为五个区：中心商务区、旧城区、大学城、工业区和新开发区。地铁网络覆盖全城，共12条线路。',
+        constant: false,
+        order: 100,
+        position: 0,
+        disable: false,
+        probability: 100,
+        selective: false
+      }
+    ]
+  },
+  {
+    name: '角色关系',
+    entries: [
+      {
+        comment: '家族谱系',
+        key: ['家族', '父亲', '母亲'],
+        keysecondary: ['兄弟', '姐妹', '叔伯'],
+        content: '林家是星城的老牌家族，祖上三代经商。父亲林建华是星辉科技的创始人，母亲已故。有一个妹妹林小雨，在大学城读研究生。家族在旧城区有一栋祖宅。',
+        constant: false,
+        order: 100,
+        position: 0,
+        disable: false,
+        probability: 100,
+        selective: false
+      }
+    ]
+  }
+];
+
+let expandedWb = null;
+let editingEntry = null;
+
+function renderWorldBooks() {
+  const container = document.getElementById('wbList');
+  let html = '';
+
+  worldBooks.forEach((wb, i) => {
+    const isExpanded = expandedWb === i;
+    const activeCount = wb.entries.filter(e => !e.disable).length;
+
+    html += `<div class="wb-card ${isExpanded ? 'expanded' : ''}">
+      <div class="wb-card-header" onclick="toggleWb(${i})">
+        <div class="wb-card-icon">📖</div>
+        <div class="wb-card-info">
+          <div class="wb-card-name">${wb.name}</div>
+          <div class="wb-card-meta">
+            <span>${wb.entries.length} 个条目</span>
+            <span class="active-count">${activeCount} 激活</span>
+          </div>
+        </div>
+        <div class="wb-card-arrow">▼</div>
+      </div>
+      <div class="wb-entries">`;
+
+    wb.entries.forEach((e, j) => {
+      const keyStr = e.key.join(', ');
+      const keySecStr = e.keysecondary.length > 0 ? e.keysecondary.join(', ') : '';
+      const badges = [];
+      if (e.constant) badges.push('<span class="entry-badge constant">常驻</span>');
+      badges.push(`<span class="entry-badge order">Order ${e.order}</span>`);
+      if (e.position === 1) badges.push('<span class="entry-badge position">角色后</span>');
+      if (e.probability < 100) badges.push(`<span class="entry-badge probability">${e.probability}%</span>`);
+      if (e.selective) badges.push('<span class="entry-badge selective">选择性</span>');
+
+      html += `<div class="entry-item" onclick="openEdit(${i}, ${j})">
+        <div class="entry-toggle ${!e.disable ? 'on' : ''}" onclick="event.stopPropagation(); toggleEntry(${i}, ${j})"></div>
+        <div class="entry-content">
+          <div class="entry-header">
+            <div class="entry-name">${e.comment}</div>
+            ${badges.join('')}
+          </div>
+          <div class="entry-keys"><strong>Key:</strong> ${keyStr}${keySecStr ? ` | <strong>Secondary:</strong> ${keySecStr}` : ''}</div>
+          <div class="entry-text">${e.content}</div>
+          <div class="entry-edit-hint">点击编辑</div>
+        </div>
+      </div>`;
+    });
+
+    html += '</div></div>';
+  });
+
+  container.innerHTML = html;
+}
+
+function toggleWb(i) {
+  expandedWb = expandedWb === i ? null : i;
+  renderWorldBooks();
+}
+
+function toggleEntry(wbIdx, entryIdx) {
+  worldBooks[wbIdx].entries[entryIdx].disable = !worldBooks[wbIdx].entries[entryIdx].disable;
+  renderWorldBooks();
+}
+
+function openEdit(wbIdx, entryIdx) {
+  editingEntry = { wbIdx, entryIdx };
+  const e = worldBooks[wbIdx].entries[entryIdx];
+
+  document.getElementById('editTitle').textContent = e.comment || '编辑条目';
+  document.getElementById('editComment').value = e.comment;
+  document.getElementById('editKey').value = e.key.join(', ');
+  document.getElementById('editKeySecondary').value = e.keysecondary.join(', ');
+  document.getElementById('editContent').value = e.content;
+  document.getElementById('editOrder').value = e.order;
+  document.getElementById('editProbability').value = e.probability;
+  document.getElementById('editPosition').value = e.position;
+
+  const constantEl = document.getElementById('editConstant');
+  const selectiveEl = document.getElementById('editSelective');
+  e.constant ? constantEl.classList.add('on') : constantEl.classList.remove('on');
+  e.selective ? selectiveEl.classList.add('on') : selectiveEl.classList.remove('on');
+
+  document.getElementById('editOverlay').classList.add('show');
+}
+
+function hideEditSheet() {
+  document.getElementById('editOverlay').classList.remove('show');
+  editingEntry = null;
+}
+
+function showAddSheet() {
+  document.getElementById('addOverlay').classList.add('show');
+}
+
+function hideAddSheet() {
+  document.getElementById('addOverlay').classList.remove('show');
+}
+
+// ===== Import Functions =====
+function showImportSheet() {
+  document.getElementById('importOverlay').classList.add('show');
+}
+
+function hideImportSheet() {
+  document.getElementById('importOverlay').classList.remove('show');
+}
+
+function simulateImport() {
+  // Simulate parsing a SillyTavern world book JSON
+  const importedData = {
+    worldBooks: [
+      {
+        name: '导入的世界书',
+        entries: [
+          {
+            comment: '赛博朋克城市',
+            key: ['赛博', '城市', '霓虹'],
+            keysecondary: ['黑客', '义体'],
+            content: '新东京2077年，一座被巨型企业控制的超级都市。街道上霓虹灯闪烁，义体改造已成为常态。',
+            constant: false,
+            order: 100,
+            position: 0,
+            disable: false,
+            probability: 100,
+            selective: false
+          },
+          {
+            comment: '反抗组织',
+            key: ['反抗', '组织', '革命'],
+            keysecondary: ['抵抗', '起义'],
+            content: '夜鸦是新东京最大的地下反抗组织，由一群不满企业统治的黑客和前军人组成。',
+            constant: false,
+            order: 90,
+            position: 0,
+            disable: false,
+            probability: 100,
+            selective: false
+          },
+          {
+            comment: '义体设定',
+            key: ['义体', '改造', '机械'],
+            keysecondary: ['植入', '芯片'],
+            content: '义体改造技术分为五个等级，从基础的感官增强到全身机械化。高级改造需要特殊许可证。',
+            constant: true,
+            order: 80,
+            position: 1,
+            disable: false,
+            probability: 100,
+            selective: false
+          }
+        ]
+      }
+    ]
+  };
+
+  // Show preview
+  hideImportSheet();
+  showPreviewSheet(importedData);
+}
+
+function showPreviewSheet(data) {
+  const listEl = document.getElementById('previewList');
+  let totalEntries = 0;
+  let html = '';
+
+  data.worldBooks.forEach(wb => {
+    totalEntries += wb.entries.length;
+    html += `<div class="preview-wb">
+      <div class="preview-wb-name">
+        📖 ${wb.name}
+        <span class="preview-wb-count">${wb.entries.length} 个条目</span>
+      </div>`;
+
+    wb.entries.forEach(e => {
+      html += `<div class="preview-entry">
+        <div class="preview-entry-name">${e.comment}</div>
+        <div class="preview-entry-keys">Key: ${e.key.join(', ')}</div>
+      </div>`;
+    });
+
+    html += '</div>';
+  });
+
+  document.getElementById('previewInfo').textContent = `发现 ${data.worldBooks.length} 个世界书，共 ${totalEntries} 个条目`;
+  listEl.innerHTML = html;
+  document.getElementById('previewOverlay').classList.add('show');
+}
+
+function hidePreviewSheet() {
+  document.getElementById('previewOverlay').classList.remove('show');
+}
+
+function confirmImport() {
+  // Simulate adding imported data to worldBooks array
+  worldBooks.push({
+    name: '导入的世界书',
+    entries: [
+      {
+        comment: '赛博朋克城市',
+        key: ['赛博', '城市', '霓虹'],
+        keysecondary: ['黑客', '义体'],
+        content: '新东京2077年，一座被巨型企业控制的超级都市。街道上霓虹灯闪烁，义体改造已成为常态。',
+        constant: false,
+        order: 100,
+        position: 0,
+        disable: false,
+        probability: 100,
+        selective: false
+      },
+      {
+        comment: '反抗组织',
+        key: ['反抗', '组织', '革命'],
+        keysecondary: ['抵抗', '起义'],
+        content: '夜鸦是新东京最大的地下反抗组织，由一群不满企业统治的黑客和前军人组成。',
+        constant: false,
+        order: 90,
+        position: 0,
+        disable: false,
+        probability: 100,
+        selective: false
+      },
+      {
+        comment: '义体设定',
+        key: ['义体', '改造', '机械'],
+        keysecondary: ['植入', '芯片'],
+        content: '义体改造技术分为五个等级，从基础的感官增强到全身机械化。高级改造需要特殊许可证。',
+        constant: true,
+        order: 80,
+        position: 1,
+        disable: false,
+        probability: 100,
+        selective: false
+      }
+    ]
+  });
+
+  renderWorldBooks();
+  hidePreviewSheet();
+}
+
+// Drag and drop support
+const dropZone = document.getElementById('dropZone');
+if (dropZone) {
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('dragover');
+  });
+  dropZone.addEventListener('dragleave', () => {
+    dropZone.classList.remove('dragover');
+  });
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    simulateImport();
+  });
+}
+
+// ===== Save Edited Entry =====
+function saveEditedEntry() {
+  if (!editingEntry) return;
+  const { wbIdx, entryIdx } = editingEntry;
+  const e = worldBooks[wbIdx].entries[entryIdx];
+
+  e.comment = document.getElementById('editComment').value.trim();
+  e.key = document.getElementById('editKey').value.split(',').map(s => s.trim()).filter(Boolean);
+  e.keysecondary = document.getElementById('editKeySecondary').value.split(',').map(s => s.trim()).filter(Boolean);
+  e.content = document.getElementById('editContent').value;
+  e.order = parseInt(document.getElementById('editOrder').value) || 100;
+  e.probability = parseInt(document.getElementById('editProbability').value) || 100;
+  e.position = parseInt(document.getElementById('editPosition').value) || 0;
+  e.constant = document.getElementById('editConstant').classList.contains('on');
+  e.selective = document.getElementById('editSelective').classList.contains('on');
+
+  renderWorldBooks();
+  hideEditSheet();
+}
+
+// ===== Delete Entry =====
+function deleteEntry() {
+  if (!editingEntry) return;
+  if (!confirm('确定删除这个条目？')) return;
+  const { wbIdx, entryIdx } = editingEntry;
+  worldBooks[wbIdx].entries.splice(entryIdx, 1);
+  renderWorldBooks();
+  hideEditSheet();
+}
+
+// ===== Create World Book =====
+function createWorldBook() {
+  const nameInput = document.getElementById('newWbName');
+  const name = nameInput.value.trim();
+  if (!name) {
+    alert('请输入世界书名称');
+    return;
+  }
+  worldBooks.push({
+    name: name,
+    entries: []
+  });
+  nameInput.value = '';
+  renderWorldBooks();
+  hideAddSheet();
+}
+
+renderWorldBooks();
+</script>
+
+</body>
+</html>

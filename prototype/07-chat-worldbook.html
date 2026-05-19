@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>轻酒馆 - 聊天世界书</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #f5f5f5;
+  --bg-white: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --border: #e8e8e8;
+  --blue: #208eff;
+  --green: #4caf50;
+  --orange: #e65100;
+  --font: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --phone-width: 390px;
+  --phone-height: 844px;
+}
+
+body {
+  background: #e0e0e0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text-primary);
+  overflow: auto;
+  padding-top: 20px;
+}
+
+.scale-wrapper { transform-origin: top center; }
+
+.phone-frame {
+  width: var(--phone-width);
+  height: var(--phone-height);
+  background: var(--bg-white);
+  border-radius: 44px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.status-bar {
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 28px 8px;
+  font-size: 15px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.top-bar {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+
+.top-bar-back {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.top-bar-back:active { background: #f0f0f0; }
+.top-bar-back img { width: 22px; height: 22px; }
+
+.top-bar-title { flex: 1; text-align: left; font-size: 17px; font-weight: 600; }
+
+/* ===== Content ===== */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+.content::-webkit-scrollbar { width: 0; }
+
+/* ===== Chat Info Card ===== */
+.chat-info-card {
+  margin: 8px 20px 16px;
+  padding: 14px 16px;
+  background: rgba(32,142,255,0.06);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-info-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.chat-info-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chat-info-text { flex: 1; min-width: 0; }
+
+.chat-info-name {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.chat-info-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ===== Section ===== */
+.section-label {
+  padding: 12px 20px 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.section-count {
+  font-weight: 400;
+}
+
+/* ===== Entry Card ===== */
+.entry-card {
+  margin: 0 16px 8px;
+  background: var(--bg-white);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.entry-toggle {
+  width: 36px;
+  height: 22px;
+  border-radius: 11px;
+  background: #e0e0e0;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.entry-toggle.on { background: var(--green); }
+
+.entry-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.entry-toggle.on::after { transform: translateX(14px); }
+
+.entry-info { flex: 1; min-width: 0; }
+
+.entry-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.entry-name {
+  font-size: 14px;
+  font-weight: 500;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.entry-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.entry-badge.constant {
+  background: rgba(230,81,0,0.1);
+  color: var(--orange);
+}
+
+.entry-badge.order {
+  background: rgba(0,0,0,0.05);
+  color: var(--text-muted);
+}
+
+.entry-badge.source {
+  background: rgba(32,142,255,0.08);
+  color: var(--blue);
+}
+
+.entry-keys {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+  line-height: 1.4;
+}
+
+.entry-keys strong {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.entry-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.entry-remove {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.entry-remove:active { background: #f0f0f0; }
+.entry-remove svg { width: 16px; height: 16px; }
+
+/* ===== Bind Button ===== */
+.bind-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 16px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(32,142,255,0.06);
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.bind-btn:active { background: rgba(32,142,255,0.12); }
+.bind-btn svg { width: 20px; height: 20px; }
+
+/* ===== Empty State ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 40px;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  opacity: 0.2;
+}
+
+.empty-title {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+}
+
+.empty-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ===== Bottom Sheet ===== */
+.bottom-sheet-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0);
+  z-index: 200;
+  display: none;
+  align-items: flex-end;
+  transition: background 0.3s ease;
+}
+.bottom-sheet-overlay.show {
+  display: flex;
+  background: rgba(0,0,0,0.45);
+}
+
+.bottom-sheet {
+  width: 100%;
+  max-height: 70%;
+  background: var(--bg-white);
+  border-radius: 16px 16px 0 0;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  display: flex;
+  flex-direction: column;
+}
+.bottom-sheet-overlay.show .bottom-sheet {
+  transform: translateY(0);
+}
+
+.sheet-header {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.sheet-title { font-size: 17px; font-weight: 600; }
+
+.sheet-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+.sheet-close:active { background: #e0e0e0; }
+
+.sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.sheet-wb-group {
+  padding: 10px 20px 4px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.sheet-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.sheet-entry:active { background: #f0f0f0; }
+
+.sheet-entry-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.sheet-entry-check.checked {
+  border-color: var(--blue);
+  background: var(--blue);
+}
+
+.sheet-entry-check svg {
+  width: 14px;
+  height: 14px;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.sheet-entry-check.checked svg { opacity: 1; }
+
+.sheet-entry-info { flex: 1; min-width: 0; }
+
+.sheet-entry-name {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.sheet-entry-keys {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ===== Home Indicator ===== */
+.home-indicator {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.home-indicator-bar {
+  width: 134px;
+  height: 5px;
+  background: #1a1a1a;
+  border-radius: 3px;
+}
+</style>
+</head>
+<body>
+
+<div class="scale-wrapper" id="scaleWrapper">
+<div class="phone-frame">
+  <div class="app-shell">
+
+    <div class="status-bar">
+      <span>9:41</span>
+      <span style="display:flex;align-items:center;gap:6px;">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="5" width="3" height="7" rx="0.5" opacity="0.3"/><rect x="4.5" y="3" width="3" height="9" rx="0.5" opacity="0.5"/><rect x="9" y="1" width="3" height="11" rx="0.5" opacity="0.7"/><rect x="13.5" y="0" width="3" height="12" rx="0.5"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2C5.5 2 3.2 3 1.5 4.7l1.4 1.4C4.3 4.7 6.1 4 8 4s3.7.7 5.1 2.1l1.4-1.4C12.8 3 10.5 2 8 2z" opacity="0.3"/><path d="M8 6C6.6 6 5.3 6.5 4.3 7.4l1.4 1.4C6.1 8.3 7 8 8 8s1.9.3 2.3.8l1.4-1.4C10.7 6.5 9.4 6 8 6z" opacity="0.6"/><circle cx="8" cy="11" r="1.5"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="currentColor"><rect x="0" y="0" width="22" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><rect x="23" y="3.5" width="2" height="5" rx="1" opacity="0.4"/><rect x="1.5" y="1.5" width="17" height="9" rx="1.5" fill="#1a1a1a"/></svg>
+      </span>
+    </div>
+
+    <div class="top-bar">
+      <div class="top-bar-back" onclick="goBack()">
+        <img src="assets/返回.png" alt="返回">
+      </div>
+      <div class="top-bar-title">聊天世界书</div>
+    </div>
+
+    <div class="content">
+
+      <div class="chat-info-card">
+        <div class="chat-info-avatar">
+          <img src="assets/头像1.png" alt="艾莉丝">
+        </div>
+        <div class="chat-info-text">
+          <div class="chat-info-name">艾莉丝</div>
+          <div class="chat-info-desc">已绑定 <span id="boundCount">3</span> 个世界书条目</div>
+        </div>
+      </div>
+
+      <div class="section-label">已绑定条目 <span class="section-count" id="activeCount"></span></div>
+      <div id="entryList"></div>
+
+      <div class="bind-btn" onclick="showBindSheet()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        绑定更多条目
+      </div>
+
+    </div>
+
+    <div class="home-indicator">
+      <div class="home-indicator-bar"></div>
+    </div>
+
+  </div>
+
+  <div class="bottom-sheet-overlay" id="bindOverlay" onclick="hideBindSheet()">
+    <div class="bottom-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-header">
+        <div class="sheet-title">选择要绑定的条目</div>
+        <div class="sheet-close" onclick="hideBindSheet()">×</div>
+      </div>
+      <div class="sheet-body" id="bindList"></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+function scalePhone() {
+  const wrapper = document.getElementById('scaleWrapper');
+  const phoneW = 390, phoneH = 844;
+  const pad = 40;
+  const scale = Math.min(1, (window.innerWidth - pad) / phoneW, (window.innerHeight - pad) / phoneH);
+  wrapper.style.transform = `scale(${scale})`;
+}
+scalePhone();
+window.addEventListener('resize', scalePhone);
+
+function goBack() { window.location.href = '02-chat.html'; }
+
+const allEntries = [
+  { id: 1, comment: '魔法学院', key: ['魔法', '学院', '咒语'], keysecondary: ['学徒', '教授'], content: '埃特尼亚魔法学院是大陆最负盛名的魔法学府，建于第三纪元，由大魔导师阿尔贝创立。学院位于悬浮山脉之巅，终年被云雾环绕。', constant: false, order: 100, source: '奇幻世界设定', bound: true, enabled: true },
+  { id: 2, comment: '龙族背景', key: ['龙', '龙族', '龙息'], keysecondary: ['鳞片', '翅膀'], content: '龙族是上古时代最强大的种族之一，拥有悠久的历史和强大的魔法天赋。每条龙在成年时会经历"龙焰觉醒"，获得独特的元素属性。', constant: false, order: 90, source: '奇幻世界设定', bound: true, enabled: true },
+  { id: 3, comment: '精灵森林', key: ['精灵', '森林', '树'], keysecondary: ['弓箭', '长耳'], content: '翡翠森林是精灵族的故乡，参天古树高达百米，树冠层形成了天然的城市。精灵与自然和谐共生，拥有超过万年的文明传承。', constant: true, order: 80, source: '奇幻世界设定', bound: true, enabled: false },
+  { id: 4, comment: '王国历史', key: ['王国', '国王', '骑士'], keysecondary: ['王室', '加冕'], content: '洛伦王国建立于第一纪元末期，由统一大陆的七位骑士共同创立。王国实行封建制度，国王由贵族议会选举产生。', constant: false, order: 100, source: '奇幻世界设定', bound: false, enabled: false },
+  { id: 5, comment: '公司设定', key: ['公司', '办公室', '同事'], keysecondary: ['老板', '加班'], content: '星辉科技有限公司，成立于2019年，专注于人工智能和大数据领域。公司位于市中心CBD的星辉大厦28层，员工约200人。', constant: false, order: 100, source: '现代都市', bound: false, enabled: false },
+  { id: 6, comment: '城市地图', key: ['城市', '街道', '地铁'], keysecondary: ['公交', '出租车'], content: '故事发生在星城，一座人口超过1000万的现代化大都市。城市分为五个区：中心商务区、旧城区、大学城、工业区和新开发区。', constant: false, order: 100, source: '现代都市', bound: false, enabled: false },
+  { id: 7, comment: '家族谱系', key: ['家族', '父亲', '母亲'], keysecondary: ['兄弟', '姐妹'], content: '林家是星城的老牌家族，祖上三代经商。父亲林建华是星辉科技的创始人，母亲已故。有一个妹妹林小雨，在大学城读研究生。', constant: false, order: 100, source: '角色关系', bound: false, enabled: false },
+];
+
+function renderEntries() {
+  const bound = allEntries.filter(e => e.bound);
+  const active = bound.filter(e => e.enabled);
+
+  document.getElementById('boundCount').textContent = bound.length;
+  document.getElementById('activeCount').textContent = `(${active.length}/${bound.length} 激活)`;
+
+  const container = document.getElementById('entryList');
+  if (bound.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <div class="empty-title">暂无绑定的世界书条目</div>
+        <div class="empty-desc">点击下方按钮绑定世界书条目，<br>为当前聊天提供专属上下文</div>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = bound.map(e => {
+    const badges = [];
+    if (e.constant) badges.push('<span class="entry-badge constant">常驻</span>');
+    badges.push(`<span class="entry-badge order">Order ${e.order}</span>`);
+    badges.push(`<span class="entry-badge source">${e.source}</span>`);
+
+    return `
+      <div class="entry-card">
+        <div class="entry-toggle ${e.enabled ? 'on' : ''}" onclick="toggleEntry(${e.id})"></div>
+        <div class="entry-info">
+          <div class="entry-header">
+            <div class="entry-name">${e.comment}</div>
+            ${badges.join('')}
+          </div>
+          <div class="entry-keys"><strong>Key:</strong> ${e.key.join(', ')}${e.keysecondary.length > 0 ? ` | <strong>Secondary:</strong> ${e.keysecondary.join(', ')}` : ''}</div>
+          <div class="entry-text">${e.content}</div>
+        </div>
+        <div class="entry-remove" onclick="unbindEntry(${e.id})">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function toggleEntry(id) {
+  const entry = allEntries.find(e => e.id === id);
+  if (entry) { entry.enabled = !entry.enabled; renderEntries(); }
+}
+
+function unbindEntry(id) {
+  const entry = allEntries.find(e => e.id === id);
+  if (entry) { entry.bound = false; entry.enabled = false; renderEntries(); }
+}
+
+function renderBindList() {
+  const unbound = allEntries.filter(e => !e.bound);
+  const container = document.getElementById('bindList');
+
+  if (unbound.length === 0) {
+    container.innerHTML = '<div class="empty-state" style="padding:32px"><div class="empty-title">所有条目已绑定</div></div>';
+    return;
+  }
+
+  const groups = {};
+  unbound.forEach(e => {
+    if (!groups[e.source]) groups[e.source] = [];
+    groups[e.source].push(e);
+  });
+
+  let html = '';
+  for (const [source, entries] of Object.entries(groups)) {
+    html += `<div class="sheet-wb-group">${source}</div>`;
+    entries.forEach(e => {
+      html += `
+        <div class="sheet-entry" onclick="bindEntry(${e.id})">
+          <div class="sheet-entry-check" id="check-${e.id}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="sheet-entry-info">
+            <div class="sheet-entry-name">${e.comment}</div>
+            <div class="sheet-entry-keys">Key: ${e.key.join(', ')}</div>
+          </div>
+        </div>`;
+    });
+  }
+  container.innerHTML = html;
+}
+
+function bindEntry(id) {
+  const entry = allEntries.find(e => e.id === id);
+  if (entry) { entry.bound = true; entry.enabled = true; renderEntries(); renderBindList(); }
+}
+
+function showBindSheet() { renderBindList(); document.getElementById('bindOverlay').classList.add('show'); }
+function hideBindSheet() { document.getElementById('bindOverlay').classList.remove('show'); }
+
+renderEntries();
+</script>
+
+</body>
+</html>

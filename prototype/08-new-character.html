@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>轻酒馆 - 新建角色卡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #f5f5f5;
+  --bg-white: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --border: #e8e8e8;
+  --blue: #208eff;
+  --green: #4caf50;
+  --red: #e53935;
+  --font: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --phone-width: 390px;
+  --phone-height: 844px;
+}
+
+body {
+  background: #e0e0e0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text-primary);
+  overflow: auto;
+  padding-top: 20px;
+}
+
+.scale-wrapper { transform-origin: top center; }
+
+.phone-frame {
+  width: var(--phone-width);
+  height: var(--phone-height);
+  background: var(--bg-white);
+  border-radius: 44px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.status-bar {
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 28px 8px;
+  font-size: 15px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.top-bar {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+
+.top-bar-back {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.top-bar-back:active { background: #f0f0f0; }
+.top-bar-back img { width: 22px; height: 22px; }
+
+.top-bar-title { flex: 1; text-align: left; font-size: 17px; font-weight: 600; }
+
+.top-bar-actions { display: flex; align-items: center; gap: 4px; }
+
+.top-bar-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.top-bar-btn:active { background: #f0f0f0; }
+
+/* ===== Content ===== */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+.content::-webkit-scrollbar { width: 0; }
+
+/* ===== Avatar Upload ===== */
+.avatar-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.avatar-preview {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 2px dashed var(--border);
+}
+
+.avatar-preview:hover {
+  border-color: var(--blue);
+}
+
+.avatar-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-preview svg {
+  width: 32px;
+  height: 32px;
+  color: var(--text-muted);
+}
+
+.avatar-upload-text {
+  font-size: 13px;
+  color: var(--blue);
+  cursor: pointer;
+}
+
+/* ===== Form ===== */
+.form-section {
+  margin-bottom: 24px;
+}
+
+.form-section-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.form-label .required {
+  color: var(--red);
+  margin-left: 2px;
+}
+
+.form-input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 15px;
+  font-family: var(--font);
+  color: var(--text-primary);
+  background: var(--bg-white);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus { border-color: var(--blue); }
+
+.form-input::placeholder { color: var(--text-muted); }
+
+.form-textarea {
+  min-height: 100px;
+  height: auto;
+  padding: 12px 14px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.form-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* ===== Tags Input ===== */
+.tags-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-height: 44px;
+  align-items: center;
+  cursor: text;
+  transition: border-color 0.2s;
+}
+
+.tags-input:focus-within { border-color: var(--blue); }
+
+.tag-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: rgba(32,142,255,0.08);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--blue);
+}
+
+.tag-item-remove {
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  opacity: 0.6;
+}
+
+.tag-item-remove:hover { opacity: 1; }
+
+.tag-input-field {
+  border: none;
+  outline: none;
+  font-size: 14px;
+  font-family: var(--font);
+  flex: 1;
+  min-width: 80px;
+  padding: 0;
+}
+
+.tag-input-field::placeholder { color: var(--text-muted); }
+
+/* ===== Submit Button ===== */
+.submit-area {
+  padding: 16px 0 32px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.submit-btn:active { opacity: 0.7; }
+
+.submit-btn.primary {
+  background: var(--blue);
+  color: white;
+}
+
+.submit-btn.secondary {
+  background: #f0f0f0;
+  color: var(--text-primary);
+  margin-top: 10px;
+}
+
+/* ===== Home Indicator ===== */
+.home-indicator {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.home-indicator-bar {
+  width: 134px;
+  height: 5px;
+  background: #1a1a1a;
+  border-radius: 3px;
+}
+</style>
+</head>
+<body>
+
+<div class="scale-wrapper" id="scaleWrapper">
+<div class="phone-frame">
+  <div class="app-shell">
+
+    <div class="status-bar">
+      <span>9:41</span>
+      <span style="display:flex;align-items:center;gap:6px;">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="5" width="3" height="7" rx="0.5" opacity="0.3"/><rect x="4.5" y="3" width="3" height="9" rx="0.5" opacity="0.5"/><rect x="9" y="1" width="3" height="11" rx="0.5" opacity="0.7"/><rect x="13.5" y="0" width="3" height="12" rx="0.5"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2C5.5 2 3.2 3 1.5 4.7l1.4 1.4C4.3 4.7 6.1 4 8 4s3.7.7 5.1 2.1l1.4-1.4C12.8 3 10.5 2 8 2z" opacity="0.3"/><path d="M8 6C6.6 6 5.3 6.5 4.3 7.4l1.4 1.4C6.1 8.3 7 8 8 8s1.9.3 2.3.8l1.4-1.4C10.7 6.5 9.4 6 8 6z" opacity="0.6"/><circle cx="8" cy="11" r="1.5"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="currentColor"><rect x="0" y="0" width="22" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><rect x="23" y="3.5" width="2" height="5" rx="1" opacity="0.4"/><rect x="1.5" y="1.5" width="17" height="9" rx="1.5" fill="#1a1a1a"/></svg>
+      </span>
+    </div>
+
+    <div class="top-bar">
+      <div class="top-bar-back" onclick="goBack()">
+        <img src="assets/返回.png" alt="返回">
+      </div>
+      <div class="top-bar-title">新建角色卡</div>
+      <div class="top-bar-actions">
+        <div class="top-bar-btn" onclick="saveCharacter()" title="保存">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- Avatar Upload -->
+      <div class="avatar-upload">
+        <div class="avatar-preview" onclick="document.getElementById('avatarInput').click()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </div>
+        <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="previewAvatar(this)">
+        <div class="avatar-upload-text" onclick="document.getElementById('avatarInput').click()">上传头像</div>
+      </div>
+
+      <!-- Basic Info -->
+      <div class="form-section">
+        <div class="form-section-title">基本信息</div>
+
+        <div class="form-group">
+          <label class="form-label">Name（角色名称）<span class="required">*</span></label>
+          <input class="form-input" id="charName" placeholder="输入角色名称">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description（角色描述）</label>
+          <textarea class="form-input form-textarea" id="charDescription" placeholder="描述角色的背景、特征、外貌等"></textarea>
+          <div class="form-hint">角色的核心设定，AI 会据此理解角色</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Personality（性格）</label>
+          <input class="form-input" id="charPersonality" placeholder="如：温柔、活泼、傲娇">
+          <div class="form-hint">用逗号分隔多个性格特征</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Scenario（场景）</label>
+          <textarea class="form-input form-textarea" id="charScenario" placeholder="对话发生的场景和背景" style="min-height:80px"></textarea>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="form-section">
+        <div class="form-section-title">消息设定</div>
+
+        <div class="form-group">
+          <label class="form-label">First Message（开场白）<span class="required">*</span></label>
+          <textarea class="form-input form-textarea" id="charFirstMes" placeholder="角色的第一条消息" style="min-height:120px"></textarea>
+          <div class="form-hint">支持 Markdown 和 *动作* 格式</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Message Example（对话示例）</label>
+          <textarea class="form-input form-textarea" id="charMesExample" placeholder="<START>&#10;{{user}}: 你好&#10;{{char}}: 你好呀！" style="min-height:120px;font-family:monospace;font-size:13px"></textarea>
+          <div class="form-hint">用 &lt;START&gt; 分隔多组示例</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Alternate Greetings（替代开场白）</label>
+          <div id="alternateGreetings"></div>
+          <div class="form-hint" style="margin-top:8px">点击添加多个开场白变体</div>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div class="form-section">
+        <div class="form-section-title">标签</div>
+
+        <div class="form-group">
+          <div class="tags-input" id="tagsInput" onclick="this.querySelector('input').focus()">
+            <input class="tag-input-field" placeholder="输入标签后按回车" onkeydown="handleTagInput(event)">
+          </div>
+          <div class="form-hint">按回车添加标签，用于分类和筛选</div>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="submit-area">
+        <button class="submit-btn primary" onclick="saveCharacter()">创建角色卡</button>
+        <button class="submit-btn secondary" onclick="goBack()">取消</button>
+      </div>
+
+    </div>
+
+    <div class="home-indicator">
+      <div class="home-indicator-bar"></div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+function scalePhone() {
+  const wrapper = document.getElementById('scaleWrapper');
+  const phoneW = 390, phoneH = 844;
+  const pad = 40;
+  const scale = Math.min(1, (window.innerWidth - pad) / phoneW, (window.innerHeight - pad) / phoneH);
+  wrapper.style.transform = `scale(${scale})`;
+}
+scalePhone();
+window.addEventListener('resize', scalePhone);
+
+function goBack() {
+  window.location.href = '03-characters.html';
+}
+
+// ===== Avatar Preview =====
+function previewAvatar(input) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const preview = document.querySelector('.avatar-preview');
+      preview.innerHTML = `<img src="${e.target.result}" alt="头像">`;
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+// ===== Tags =====
+let tags = [];
+
+function handleTagInput(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const input = e.target;
+    const value = input.value.trim();
+
+    if (value && !tags.includes(value)) {
+      tags.push(value);
+      renderTags();
+    }
+    input.value = '';
+  }
+}
+
+function renderTags() {
+  const container = document.getElementById('tagsInput');
+  const input = container.querySelector('input');
+
+  // Remove existing tags
+  container.querySelectorAll('.tag-item').forEach(el => el.remove());
+
+  // Add tags before input
+  tags.forEach((tag, i) => {
+    const tagEl = document.createElement('div');
+    tagEl.className = 'tag-item';
+    tagEl.innerHTML = `${tag}<span class="tag-item-remove" onclick="removeTag(${i})">×</span>`;
+    container.insertBefore(tagEl, input);
+  });
+}
+
+function removeTag(index) {
+  tags.splice(index, 1);
+  renderTags();
+}
+
+// ===== Alternate Greetings =====
+let alternateGreetings = [];
+
+function addAlternateGreeting() {
+  alternateGreetings.push('');
+  renderAlternateGreetings();
+}
+
+function removeAlternateGreeting(index) {
+  alternateGreetings.splice(index, 1);
+  renderAlternateGreetings();
+}
+
+function renderAlternateGreetings() {
+  const container = document.getElementById('alternateGreetings');
+  let html = '';
+
+  alternateGreetings.forEach((g, i) => {
+    html += `
+      <div style="margin-bottom:10px;position:relative">
+        <textarea class="form-input form-textarea" style="min-height:80px;font-size:13px"
+          placeholder="替代开场白 ${i + 1}"
+          oninput="alternateGreetings[${i}] = this.value">${g}</textarea>
+        <div style="position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--text-muted)" onclick="removeAlternateGreeting(${i})">×</div>
+      </div>`;
+  });
+
+  html += `
+    <div style="padding:12px;border:1px dashed var(--border);border-radius:10px;text-align:center;cursor:pointer;color:var(--blue);font-size:14px" onclick="addAlternateGreeting()">
+      + 添加替代开场白
+    </div>`;
+
+  container.innerHTML = html;
+}
+
+// Initialize alternate greetings section
+renderAlternateGreetings();
+
+// ===== Save Character =====
+function saveCharacter() {
+  const name = document.getElementById('charName').value.trim();
+  const firstMes = document.getElementById('charFirstMes').value.trim();
+
+  if (!name) {
+    alert('请输入角色名称');
+    return;
+  }
+
+  if (!firstMes) {
+    alert('请输入开场白');
+    return;
+  }
+
+  const character = {
+    name: name,
+    description: document.getElementById('charDescription').value.trim(),
+    personality: document.getElementById('charPersonality').value.trim(),
+    scenario: document.getElementById('charScenario').value.trim(),
+    first_mes: firstMes,
+    mes_example: document.getElementById('charMesExample').value.trim(),
+    alternate_greetings: alternateGreetings.filter(g => g.trim()),
+    tags: tags,
+    created_at: new Date().toISOString()
+  };
+
+  console.log('Saving character:', character);
+
+  // Show success feedback
+  alert('角色卡创建成功！');
+
+  // Navigate back
+  goBack();
+}
+</script>
+
+</body>
+</html>
